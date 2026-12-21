@@ -125,10 +125,10 @@ async function find(q,n){
   note='Данные: Shikimori';
   return l.map(a=>({id:'s'+a.id,t:a.russian||a.name,img:img(a.image?.original),s:[a.aired_on?.slice(0,4),a.score>0?'★ '+a.score:''].filter(Boolean).join(', '),ref:a.id}));
  }catch(e){
-  const query=`query($p:Int,$q:String){Page(page:$p,perPage:24){media(type:ANIME,isAdult:false,search:$q,sort:${q?'SEARCH_MATCH':'TRENDING_DESC'}){id title{romaji english}coverImage{large}seasonYear description(asHtml:false)trailer{id site}siteUrl}}}`;
+  const query=`query($p:Int,$q:String){Page(page:$p,perPage:24){media(type:ANIME,isAdult:false,search:$q,sort:${q?'SEARCH_MATCH':'TRENDING_DESC'}){id title{romaji english}coverImage{large}seasonYear description(asHtml:false)siteUrl}}}`;
   const j=await get('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,variables:{p:n,q:q||undefined}})});
   note='Shikimori не отвечает, показан AniList (ищите на английском или ромадзи)';
-  return j.data.Page.media.map(m=>({id:'a'+m.id,t:m.title.english||m.title.romaji,img:m.coverImage.large,s:String(m.seasonYear||''),d:m.description,yt:m.trailer?.site=='youtube'?m.trailer.id:null,link:m.siteUrl}));
+  return j.data.Page.media.map(m=>({id:'a'+m.id,t:m.title.english||m.title.romaji,img:m.coverImage.large,s:String(m.seasonYear||''),d:m.description,link:m.siteUrl}));
  }
 }
 const card=a=>`<button class="item" data-open="${a.id}">${a.img?`<img class="poster" loading="lazy" src="${esc(a.img)}" alt="">`:poster({k:'映',h:a.h||280})}<b>${esc(a.t)}</b><small>${esc(a.s||a.g||'')}</small></button>`;
@@ -150,7 +150,7 @@ async function slide(i){
  if(!top.isConnected||si!=i%list.length)return;
  const x=f.x||{},d=(x.description||f.d||'').replace(/<[^>]*>|\[[^\]]*\]/g,'');
  const tags=[x.score>0&&'★ '+x.score,x.kind=='tv'&&'ТВ сериал',x.aired_on?.slice(0,4),x.episodes_aired&&x.episodes_aired+' / '+(x.episodes||'?')+' эп.'].filter(Boolean);
- top.innerHTML=`<section class="banner">${f.img?`<img class="bg" src="${esc(f.img)}" alt="">`:''}<div><div class="tags">${(tags.length?tags:[f.s]).filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</div><h2>${esc(f.t)}</h2><p class="desc">${esc(d)}</p><div class="act"><button class="main" data-open="${f.id}">▶ Смотреть трейлер</button><button data-open="${f.id}">Подробнее</button></div><div class="dots">${list.map((_,k)=>`<button data-s="${k}" class="${k==si?'on':''}" aria-label="Слайд ${k+1}"></button>`).join('')}</div></div></section><br>`;
+ top.innerHTML=`<section class="banner">${f.img?`<img class="bg" src="${esc(f.img)}" alt="">`:''}<div><div class="tags">${(tags.length?tags:[f.s]).filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</div><h2>${esc(f.t)}</h2><p class="desc">${esc(d)}</p><div class="act"><button class="main" data-open="${f.id}">▶ Смотреть</button><button data-open="${f.id}">Подробнее</button></div><div class="dots">${list.map((_,k)=>`<button data-s="${k}" class="${k==si?'on':''}" aria-label="Слайд ${k+1}"></button>`).join('')}</div></div></section><br>`;
  auto=setTimeout(()=>slide(si+1),7000);
 }
 async function catalog(n){
@@ -169,18 +169,17 @@ async function info(a){
  stop();
  app.innerHTML='<p class="dim">Загрузка…</p>';
  const me=++req;
- let d=a.d,yt=a.yt,link=a.link,eps='';
+ let d=a.d,link=a.link,eps='';
  if(a.ref)try{
   const x=await get(SH+'/api/animes/'+a.ref);
   d=x.description;link=SH+x.url;eps=x.episodes_aired||x.episodes||'';
-  yt=(x.videos||[]).map(v=>v.url?.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/)?.[1]).find(Boolean);
  }catch(e){d='Описание не загрузилось.'}
  if(me!=req)return;
  const saved=fav.some(f=>f.id==a.id);
  app.innerHTML=`<div class="bar"><button id="back">Назад</button><button id="fav">${saved?'Убрать из избранного':'В избранное'}</button></div>
  <div class="info">${a.img?`<img src="${esc(a.img)}" alt="">`:''}<div><h2>${esc(a.t)}</h2><p class="dim">${esc([a.s,eps&&'серий: '+eps].filter(Boolean).join(', '))}</p><p>${esc((d||'Описания пока нет.').replace(/<[^>]*>|\[[^\]]*\]/g,''))}</p></div></div>
- ${yt?`<h3>Видео</h3><div class="screen"><iframe src="https://www.youtube.com/embed/${esc(yt)}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Трейлер"></iframe></div>`:''}
- <div class="bar">${link?`<a href="${esc(link)}" target="_blank" rel="noopener">Страница в базе</a>`:''}<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(a.t+' official')}">Искать на YouTube</a></div>`;
+ ${a.ref?`<h3>Смотреть онлайн (Kodik)</h3><div class="screen"><iframe src="https://kodikplayer.com/find-player?shikimoriID=${a.ref}" allowfullscreen allow="autoplay; fullscreen" title="Плеер Kodik"></iframe></div>`:''}
+ <div class="bar">${link?`<a href="${esc(link)}" target="_blank" rel="noopener">Страница в базе Shikimori</a>`:''}</div>`;
  $('#back').onclick=home;
  $('#fav').onclick=()=>{fav=saved?fav.filter(f=>f.id!=a.id):[...fav,a];save('ar_fav',fav);info(a)};
  scrollTo(0,0);
@@ -202,8 +201,6 @@ function watch(id,ep=1){
 }
 
 function real(a){
- const y=a.url.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);
- if(y){$('#scr').innerHTML=`<iframe src="https://www.youtube.com/embed/${y[1]}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Видео"></iframe>`;return}
  const v=document.createElement('video');v.controls=true;v.src=a.url;
  v.onerror=()=>$('#ctl').textContent='Видео не открылось. Нужна прямая ссылка на MP4 или WebM, либо файл с устройства.';
  $('#scr').append(v);
@@ -248,7 +245,7 @@ function addForm(){
  app.innerHTML=`<form id="f"><h2>Добавить видео</h2>
  <input name="t" placeholder="Название" required aria-label="Название">
  <input name="g" placeholder="Жанр" aria-label="Жанр">
- <input name="url" placeholder="Ссылка на MP4 или YouTube" aria-label="Ссылка">
+ <input name="url" placeholder="Ссылка на MP4 или WebM (YouTube не поддерживается)" aria-label="Ссылка">
  <label>Или файл с устройства<br><input name="file" type="file" accept="video/*"></label>
  <p class="dim">Файл с устройства доступен до закрытия страницы, ссылки сохраняются.</p>
  <button class="main">Добавить</button><p id="err" role="alert"></p></form>`;
