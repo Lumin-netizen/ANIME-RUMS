@@ -9,7 +9,7 @@
 <style>
 :root{--bg:#07050d;--card:#13101f;--line:#2c2247;--ink:#fff;--dim:#a79ec4;--acc:#8b5cf6;--acc2:#b18cff;--sun:#ffd25e;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-body{background:var(--bg);color:var(--ink);font:15px/1.5 Onest,system-ui,sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom));overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Onest,system-ui,sans-serif;padding-bottom:calc(120px + env(safe-area-inset-bottom));overflow-x:hidden;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.2;overflow-wrap:anywhere}
 h3{font-size:16px;margin:22px 0 10px}
 header{position:sticky;top:0;z-index:5;padding:calc(10px + env(safe-area-inset-top)) max(14px,calc((100% - 1068px)/2)) 10px;background:#07050de6;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
@@ -139,7 +139,7 @@ html[data-shape="square"] :is(.poster,.info img,.brand-badge){border-radius:3px}
 <script>
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let timer;
+let timer,view='home';
 const poster=a=>`<div class="poster" style="background:linear-gradient(160deg,hsl(${a.h},75%,62%),hsl(${a.h+60},60%,24%))">${a.k}</div>`;
 function stop(){cancelAnimationFrame(timer);const v=app.querySelector('video');if(v)v.pause()}
 
@@ -196,6 +196,7 @@ async function detail(a){
 }
 const card=a=>`<button class="item" data-open="${a.id}">${a.img?`<img class="poster" loading="lazy" src="${esc(a.img)}" alt="">`:poster({k:'映',h:a.h||280})}<b>${esc(a.t)}</b><small>${esc(a.s||a.g||'')}</small></button>`;
 function home(){
+ view='home';
  stop();
  app.innerHTML=`<div id="top"></div><p class="dim" id="st"></p><div class="grid" id="grid"></div><div class="bar"><button id="more" hidden>Показать ещё</button></div>`;
  catalog(1);
@@ -238,7 +239,7 @@ async function info(a){
  $('#pl').innerHTML=src
   ?`<h3>Смотреть онлайн</h3><div class="screen"><iframe src="${esc(src)}" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" title="Плеер Kodik"></iframe></div><p class="dim">Плеер Kodik сам находит доступные серии и озвучки по ID Shikimori.</p>`
   :'<p class="dim">Видео пока нет.</p>';
- $('#back').onclick=home;
+ $('#back').onclick=()=>{ if(view==='lists') listsView(); else if(view==='me') profile(); else home(); };
  social(a);
  scrollTo(0,0);
 }
@@ -299,7 +300,32 @@ function settings(){
 }
 paint();
 
+/* Экран «Мои списки» — только статусы и постеры */
+async function listsView(){
+ view='lists';
+ stop();const mine=++req;
+ app.innerHTML='<p class="dim">Загрузка…</p>';
+ await ready;
+ if(sess&&!ME)try{await loadMe()}catch(e){if(mine!=req)return;if(sess){app.innerHTML=`<p>${esc(ru(e))}</p><div class="bar"><button id="again">Повторить</button><button id="toProf">В профиль</button></div>`;$('#again').onclick=listsView;$('#toProf').onclick=()=>{profile();mark('me')};return}}
+ if(mine!=req)return;
+ const u=user();
+ if(!u){
+  app.innerHTML=`<h2>Мои списки</h2><p class="dim" style="margin:10px 0 14px">Списки сохраняются в аккаунте. Войдите или создайте аккаунт.</p><div class="bar" style="justify-content:flex-start"><button class="main" id="toProf">Войти в профиль</button></div>`;
+  $('#toProf').onclick=()=>{profile();mark('me')};
+  return;
+ }
+ const items=Object.values(u.l),l=items.filter(x=>x.st==tab).map(x=>x.a);
+ const ICONS={ 'Смотрю':`<svg class="play" viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>`, 'В планах':`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`, 'Просмотрено':`<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>`, 'Брошено':`<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>` };
+ app.innerHTML=`
+  <h2 style="margin:4px 0 12px">Мои списки</h2>
+  <div class="stat-grid">${ST.map(t=>`<button class="stat-btn ${t==tab?'on':''} ${t=='Смотрю'?'play':''}" data-t="${t}">${ICONS[t]}<span>${t} <span class="cnt">${items.filter(x=>x.st==t).length}</span></span></button>`).join('')}</div>
+  ${l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<p class="dim">В разделе «${esc(tab)}» пока пусто.</p>`}`;
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;listsView()});
+}
+
+/* Экран «Профиль» — карточка, сводка по спискам, настройки */
 async function profile(){
+ view='me';
  stop();const mine=++req;
  app.innerHTML='<p class="dim">Загрузка…</p>';
  await ready;
@@ -317,8 +343,7 @@ async function profile(){
     keep(r);await loadMe();profile()}catch(x){out.textContent=ru(x)}};
   settings();return;
  }
- const items=Object.values(u.l),l=items.filter(x=>x.st==tab).map(x=>x.a);
- const ICONS={ 'Смотрю':`<svg class="play" viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>`, 'В планах':`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`, 'Просмотрено':`<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>`, 'Брошено':`<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>` };
+ const items=Object.values(u.l);
  app.innerHTML=`
  <div class="prof-card">
    <div class="prof-ava-wrap">${ava(u)}</div>
@@ -329,10 +354,13 @@ async function profile(){
    </div>
    <button id="out">Выйти</button>
  </div>
- <div class="stat-grid">${ST.map(t=>`<button class="stat-btn ${t==tab?'on':''} ${t=='Смотрю'?'play':''}" data-t="${t}">${ICONS[t]}<span>${t} <span class="cnt">${items.filter(x=>x.st==t).length}</span></span></button>`).join('')}</div>
- ${l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="dim">Список пуст. Откройте аниме и выберите статус.</p>'}`;
- app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;profile()});
+ <section class="set" style="margin-top:0">
+   <h3>Мои списки</h3>
+   <p>Сохранено аниме: ${items.length}</p>
+   <div class="row"><button class="main" id="openLists">Открыть мои списки</button></div>
+ </section>`;
  $('#out').onclick=async()=>{try{await call('/auth/v1/logout?scope=local',{method:'POST',token:await token()})}catch(e){}keep(null);ME=null;profile()};
+ $('#openLists').onclick=()=>{listsView();mark('lists')};
  $('#ph').onchange=e=>{const file=e.target.files[0];if(!file)return;const im=new Image(),url=URL.createObjectURL(file);
   im.onload=async()=>{const c=document.createElement('canvas'),m=Math.min(im.width,im.height);c.width=c.height=180;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,180,180);URL.revokeObjectURL(url);const p=c.toDataURL('image/jpeg',.82);
    try{await db('profiles?id=eq.'+u.id,{method:'PATCH',body:{avatar:p}});u.p=p;profile()}catch(x){alert(ru(x))}};
@@ -359,7 +387,7 @@ async function social(a){
 
 const go=()=>{$('#q').value='';home();scrollTo(0,0)};
 $('#home').onclick=go;$('#logo').onclick=go;$('#me').onclick=profile;$('#add').onclick=profile;
-$('#lists').onclick=()=>{profile();setTimeout(()=>$('.stat-grid')?.scrollIntoView({block:'center',behavior:'smooth'}),80)};
+$('#lists').onclick=listsView;
 $('#fnd').onclick=()=>{scrollTo(0,0);$('#q').focus()};
 app.onclick=e=>{
  const sd=e.target.closest('[data-s]');if(sd)return slide(+sd.dataset.s);
