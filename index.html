@@ -74,6 +74,9 @@ html[data-bg="black"] body{background:#000}html[data-bg="night"] body{background
 html[data-glass="off"] :is(header,nav,input,button,form,.com,.tags span){-webkit-backdrop-filter:none;backdrop-filter:none}html[data-glass="off"] :is(header,nav){background:#111116}
 html[data-fx="off"] #fx{display:none}html[data-fx="off"] *{animation:none!important}
 html[data-cols="2"] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-shape="square"] :is(.poster,.info img){border-radius:2px}html[data-shape="round"] :is(.poster,.info img){border-radius:24px}
+.screen{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;margin:12px 0}
+.screen iframe,.screen video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+#p-url-in{flex:1;min-width:180px}
 </style>
 </head>
 <body>
@@ -105,10 +108,10 @@ async function find(q,n){
   note='Данные: Shikimori';
   return l.map(a=>({id:'s'+a.id,t:a.russian||a.name,img:img(a.image?.original),s:[a.aired_on?.slice(0,4),a.score>0?'★ '+a.score:''].filter(Boolean).join(', '),ref:a.id}));
  }catch(e){
-  const query=`query($p:Int,$q:String){Page(page:$p,perPage:24){media(type:ANIME,isAdult:false,search:$q,sort:${q?'SEARCH_MATCH':'TRENDING_DESC'}){id title{romaji english}coverImage{large}seasonYear description(asHtml:false)trailer{id site}siteUrl}}}`;
+  const query=`query($p:Int,$q:String){Page(page:$p,perPage:24){media(type:ANIME,isAdult:false,search:$q,sort:${q?'SEARCH_MATCH':'TRENDING_DESC'}){id title{romaji english}coverImage{large}seasonYear description(asHtml:false)siteUrl}}}`;
   const j=await get('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,variables:{p:n,q:q||undefined}})});
   note='Shikimori не отвечает, показан AniList (ищите на английском или ромадзи)';
-  return j.data.Page.media.map(m=>({id:'a'+m.id,t:m.title.english||m.title.romaji,img:m.coverImage.large,s:String(m.seasonYear||''),d:m.description,yt:m.trailer?.site=='youtube'?m.trailer.id:null,link:m.siteUrl}));
+  return j.data.Page.media.map(m=>({id:'a'+m.id,t:m.title.english||m.title.romaji,img:m.coverImage.large,s:String(m.seasonYear||''),d:m.description,link:m.siteUrl}));
  }
 }
 const card=a=>`<button class="item" data-open="${a.id}">${a.img?`<img class="poster" loading="lazy" src="${esc(a.img)}" alt="">`:poster({k:'映',h:a.h||280})}<b>${esc(a.t)}</b><small>${esc(a.s||a.g||'')}</small></button>`;
@@ -126,7 +129,7 @@ async function slide(i){
  if(!top.isConnected||si!=i%list.length)return;
  const x=f.x||{},d=(x.description||f.d||'').replace(/<[^>]*>|\[[^\]]*\]/g,'');
  const tags=[x.score>0&&'★ '+x.score,x.kind=='tv'&&'ТВ сериал',x.aired_on?.slice(0,4),x.episodes_aired&&x.episodes_aired+' / '+(x.episodes||'?')+' эп.'].filter(Boolean);
- top.innerHTML=`<section class="banner">${f.img?`<img class="bg" src="${esc(f.img)}" alt="">`:''}<div><div class="tags">${(tags.length?tags:[f.s]).filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</div><h2>${esc(f.t)}</h2><p class="desc">${esc(d)}</p><div class="act"><button class="main" data-open="${f.id}">▶ Трейлер</button><button data-open="${f.id}">Подробнее</button></div><div class="dots">${list.map((_,k)=>`<button data-s="${k}" class="${k==si?'on':''}" aria-label="Слайд ${k+1}"></button>`).join('')}</div></div></section><br>`;
+ top.innerHTML=`<section class="banner">${f.img?`<img class="bg" src="${esc(f.img)}" alt="">`:''}<div><div class="tags">${(tags.length?tags:[f.s]).filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</div><h2>${esc(f.t)}</h2><p class="desc">${esc(d)}</p><div class="act"><button class="main" data-open="${f.id}">▶ Смотреть</button><button data-open="${f.id}">Подробнее</button></div><div class="dots">${list.map((_,k)=>`<button data-s="${k}" class="${k==si?'on':''}" aria-label="Слайд ${k+1}"></button>`).join('')}</div></div></section><br>`;
  auto=setTimeout(()=>slide(si+1),7000);
 }
 async function catalog(n){
@@ -145,21 +148,49 @@ async function info(a){
  stop();
  app.innerHTML='<p class="dim">Загрузка…</p>';
  const me=++req;
- let d=a.d,yt=a.yt,link=a.link,eps='';
+ let d=a.d,link=a.link,eps='';
  if(a.ref)try{
   const x=await get(SH+'/api/animes/'+a.ref);
   d=x.description;link=SH+x.url;eps=x.episodes_aired||x.episodes||'';
-  yt=(x.videos||[]).map(v=>v.url?.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/)?.[1]).find(Boolean);
  }catch(e){d='Описание не загрузилось.'}
  if(me!=req)return;
  app.innerHTML=`<div class="bar"><button id="back">Назад</button></div>
  <div class="info">${a.img?`<img src="${esc(a.img)}" alt="">`:''}<div><h2>${esc(a.t)}</h2><p class="dim">${esc([a.s,eps&&'серий: '+eps].filter(Boolean).join(', '))}</p><p>${esc((d||'Описания пока нет.').replace(/<[^>]*>|\[[^\]]*\]/g,''))}</p></div></div>
- ${yt?`<h3>Видео</h3><div class="screen"><iframe src="https://www.youtube.com/embed/${esc(yt)}" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Трейлер"></iframe></div>`:''}
+ <h3>Смотреть онлайн</h3>
+ <div id="player-box"><p class="dim">Ищем плеер…</p></div>
  <div id="soc"></div>
- <div class="bar">${link?`<a href="${esc(link)}" target="_blank" rel="noopener">Страница в базе</a>`:''}<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(a.t+' official')}">Искать на YouTube</a></div>`;
+ <div class="bar">${link?`<a href="${esc(link)}" target="_blank" rel="noopener">Страница в базе</a>`:''}</div>`;
  $('#back').onclick=home;
+ player(a);
  social(a);
  scrollTo(0,0);
+}
+
+async function player(a){
+ const box=$('#player-box');if(!box)return;
+ const token=(cfg.kdk||'').trim();
+ let src=null;
+ if(token&&a.ref){
+  try{
+   const r=await fetch(`https://kodikapi.com/search?token=${encodeURIComponent(token)}&shikimori_id=${a.ref}&limit=1`,{signal:AbortSignal.timeout(7000)});
+   if(r.ok){
+    const j=await r.json();
+    const l=j.results?.[0]?.link;
+    if(l)src=l.startsWith('http')?l:(l.startsWith('//')?'https:'+l:'https://kodik.info'+l);
+   }
+  }catch(e){}
+ }
+ if(!box.isConnected)return;
+ if(src){
+  box.innerHTML=`<div class="screen"><iframe src="${esc(src)}" allowfullscreen allow="autoplay;fullscreen;encrypted-media;picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" title="Плеер Kodik"></iframe></div>`;
+  return;
+ }
+ box.innerHTML=`<div class="bar"><a class="main" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="https://kodik.info/">▶ Открыть Kodik</a><button id="p-url-btn">Вставить ссылку</button></div><div id="p-url-box" class="bar" hidden><input id="p-url-in" type="url" placeholder="URL видео (.mp4, .m3u8, .webm…)" aria-label="URL видео"><button class="main" id="p-url-go">Смотреть</button></div>`;
+ $('#p-url-btn').onclick=()=>{const b=$('#p-url-box');b.hidden=!b.hidden;if(!b.hidden)$('#p-url-in').focus()};
+ $('#p-url-go').onclick=()=>{
+  const u=$('#p-url-in').value.trim();if(!u)return;
+  box.innerHTML=`<div class="screen"><video controls autoplay playsinline src="${esc(u)}"></video></div>`;
+ };
 }
 
 const SB='https://crfhzaxzjevcfhixmavl.supabase.co',KEY='sb_publishable_NIwOZrzZUgtHUiC6TKTWBQ_c9dhUGtr';
@@ -194,14 +225,16 @@ let tab=ST[0];
 const ava=u=>u?.p?.startsWith('data:image/')?`<img class="ava" src="${esc(u.p)}" alt="">`:`<span class="ava">${esc((u?.nick||'?')[0].toUpperCase())}</span>`;
 const ru=e=>({invalid_credentials:'Неверная почта или пароль.',email_not_confirmed:'Почта не подтверждена. Откройте письмо от Supabase.',user_already_exists:'Эта почта уже зарегистрирована.',weak_password:'Пароль слишком простой, нужно минимум 6 символов.',over_email_send_rate_limit:'Лимит писем исчерпан. Отключите подтверждение почты в Supabase или подождите.'}[e.code]||(/Database error/.test(e.message)?'Такой ник уже занят или не выполнен SQL-код.':'Не получилось: '+e.message));
 
-const DEF={acc:'#7c4dff',bg:'aurora',glass:'on',fx:'on',cols:'3',shape:'soft'};
+const DEF={acc:'#7c4dff',bg:'aurora',glass:'on',fx:'on',cols:'3',shape:'soft',kdk:''};
 let cfg={...DEF};try{cfg={...DEF,...JSON.parse(localStorage.getItem('ar_cfg'))}}catch(e){}
 function paint(){const r=document.documentElement;r.style.setProperty('--acc',cfg.acc);for(const k of ['bg','glass','fx','cols','shape'])r.dataset[k]=cfg[k]}
 const OPT=[['Цвет','acc',['#7c4dff','#e0407b','#1f7ae0','#0f9d76','#d9621e','#c83232']],['Фон','bg',{aurora:'Сияние',night:'Ночь',black:'Чёрный'}],['Стекло','glass',{on:'Включено',off:'Выключено'}],['Анимации и снег','fx',{on:'Включены',off:'Выключены'}],['Постеров в ряд на телефоне','cols',{2:'Два',3:'Три'}],['Углы постеров','shape',{square:'Острые',soft:'Мягкие',round:'Круглые'}]];
 function settings(){
  let box=$('#set');if(!box){box=document.createElement('section');box.id='set';box.className='set';app.append(box)}
  box.innerHTML='<h3>Оформление</h3>'+OPT.map(([n,k,v])=>`<p>${n}</p><div class="row">${k=='acc'?v.map(c=>`<button class="sw${cfg.acc==c?' on':''}" style="background:${c}" data-k="acc" data-v="${c}" aria-label="Цвет ${c}"></button>`).join(''):Object.entries(v).map(([x,l])=>`<button class="${cfg[k]==x?'on':''}" data-k="${k}" data-v="${x}">${l}</button>`).join('')}</div>`).join('')+'<p></p><div class="row"><button data-k="reset">Сбросить</button></div>';
+ box.innerHTML+=`<p>Kodik API token (нужен для автопоиска плеера)</p><div class="row"><input id="kdk-in" type="text" placeholder="вставьте токен с bd.kodik.info" value="${esc(cfg.kdk||'')}" style="flex:1;min-width:180px" aria-label="Kodik API token"><button id="kdk-save">Сохранить</button></div>`;
  box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{b.dataset.k=='reset'?cfg={...DEF}:cfg[b.dataset.k]=b.dataset.v;try{localStorage.setItem('ar_cfg',JSON.stringify(cfg))}catch(e){}paint();settings()});
+ box.querySelector('#kdk-save').onclick=()=>{cfg.kdk=$('#kdk-in').value.trim();try{localStorage.setItem('ar_cfg',JSON.stringify(cfg))}catch(e){}};
 }
 paint();
 async function profile(){
