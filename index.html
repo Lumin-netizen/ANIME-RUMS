@@ -80,7 +80,19 @@ form input,form textarea{width:100%;background:var(--bg)}#cf{max-width:none;marg
 .stat-btn.on.play svg{fill:#fff;stroke:none}
 
 .ava{width:42px;height:42px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#6d28d9,#9d5cff);display:grid;place-items:center;font-weight:700;flex:none;border:1.5px solid #a98bff77}
-.com{display:flex;gap:10px;margin:12px 0;padding:12px;background:#130e22cc;border:1px solid #7c4dff33;border-radius:16px}.com>div{min-width:0;overflow-wrap:anywhere}.com button{font-size:12px;padding:5px 10px;margin-top:6px;border-radius:9px}
+.com{display:flex;gap:10px;margin:12px 0;padding:12px;background:#130e22cc;border:1px solid #7c4dff33;border-radius:16px}.com>div{min-width:0;overflow-wrap:anywhere}
+.com-actions{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.com-actions button{font-size:11.5px;padding:4px 10px;border-radius:9px;background:#ffffff0d;border:1px solid #ffffff1f}
+.replies{margin:-4px 0 14px 24px;padding-left:12px;border-left:2px solid #7c4dff44}
+.replies .com{margin:8px 0;padding:10px;background:#0f0b1acc}
+.replies .com .ava{width:32px;height:32px;font-size:13px}
+.reply-box{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:8px 12px;border-radius:12px;background:#7c4dff22;border:1px solid #7c4dff55;font-size:13px;color:#d7c7ff}
+.reply-box button{padding:3px 9px;font-size:12px;border-radius:8px}
+.support-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#17112acc,#0f0a1de6);border:1px solid #7c4dff40}
+.support-card p{font-size:13.5px;color:var(--dim);margin-top:2px}
+.support-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:14px;background:linear-gradient(135deg,#6d28d9,#8b5cf6);border:1px solid #b18cff;color:#fff!important;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 0 18px #7c4dff55}
+.support-link{color:#b18cff;text-decoration:none;font-weight:600}
+
 .com-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#c4a8ff;margin-left:6px;vertical-align:middle}
 .com-badge svg{width:12px;height:12px;fill:#b18cff}
 .screen{position:relative;background:#000;border-radius:16px;overflow:hidden;margin:12px 0;aspect-ratio:16/9;box-shadow:0 20px 50px -15px #000,0 0 0 1px #7c4dff44}
@@ -94,7 +106,7 @@ nav button.on{color:#fff}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:22px 16px}.info{grid-template-columns:210px 1fr;justify-items:start}.info img{width:210px}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
-@keyframes fade{from{opacity:.3}}
+@keyframes fade{from:opacity:.3}
 @keyframes zoom{to{transform:scale(1.1)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#fx{display:none}}
 
@@ -102,7 +114,7 @@ body{background:radial-gradient(600px 420px at 85% 0%,color-mix(in srgb,var(--ac
 .set{margin-top:24px;padding:16px;border-radius:18px;background:#130e22cc;border:1px solid #7c4dff33}.set h3{margin-top:0}.set p{margin:14px 0 6px;color:var(--dim);font-size:13px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row button{padding:9px 14px;border-radius:12px}.row button.on{background:var(--acc);border-color:var(--acc)}.row .sw{width:38px;height:38px;padding:0;border-radius:50%}.sw.on{outline:3px solid #fff;outline-offset:2px}
 html[data-bg="black"] body{background:#000}html[data-bg="night"] body{background:linear-gradient(160deg,#0b1a33,#05070f 60%);background-attachment:fixed}
-html[data-glass="off"] :is(header,nav,.prof-card,.com,.stat-btn,.tags span){-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-glass="off"] :is(header,nav,.prof-card,.com,.stat-btn,.tags span,.support-card){-webkit-backdrop-filter:none;backdrop-filter:none}
 html[data-fx="off"] #fx{display:none}html[data-fx="off"] *{animation:none!important}
 html[data-cols="3"] .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 html[data-shape="square"] :is(.poster,.info img,.brand-badge){border-radius:3px}html[data-shape="round"] :is(.poster,.info img){border-radius:24px}
@@ -142,6 +154,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let timer,view='home';
 const poster=a=>`<div class="poster" style="background:linear-gradient(160deg,hsl(${a.h},75%,62%),hsl(${a.h+60},60%,24%))">${a.k}</div>`;
 function stop(){cancelAnimationFrame(timer);const v=app.querySelector('video');if(v)v.pause()}
+
+const SUPPORT_TG='Gull_vrn';
+const SUPPORT_URL='https://t.me/Gull_vrn';
+const supportCard=()=>`<div class="support-card"><div><b>Поддержка проекта</b><p>Нашли баг, не работает плеер или есть идея? Пишите напрямую в Telegram: <a class="support-link" href="${SUPPORT_URL}" target="_blank" rel="noopener">@${SUPPORT_TG}</a></p></div><a class="support-btn" href="${SUPPORT_URL}" target="_blank" rel="noopener">💬 Написать @${SUPPORT_TG}</a></div>`;
 
 const SH='https://shikimori.io';
 let cat=[],page=1,req=0,wait,note='',shDown=false;
@@ -287,7 +303,7 @@ const ROLE={
 const roleLine=r=>{const x=ROLE[r];return x?`<div class="role-line ${x[1]}">${x[2]}<span>${x[0]}</span></div>`:''};
 const comBadge=r=>{const x=ROLE[r];return x?`<span class="com-badge">${x[2]}${x[0]}</span>`:''};
 
-const ru=e=>({invalid_credentials:'Неверная почта или пароль.',email_not_confirmed:'Почта не подтверждена. Откройте письмо от Supabase.',user_already_exists:'Эта почта уже зарегистрирована.',weak_password:'Пароль слишком простой, нужно минимум 6 символов.',over_email_send_rate_limit:'Лимит писем исчерпан. Отключите подтверждение почты в Supabase или подождите.'}[e.code]||(/Database error/.test(e.message)?'Такой ник уже занят или не выполнен SQL-код.':'Не получилось: '+e.message));
+const ru=e=>({invalid_credentials:'Неверная почта или пароль.',email_not_confirmed:'Почта не подтверждена. Откройте письмо от Supabase.',user_already_exists:'Эта почта уже зарегистрирована.',weak_password:'Пароль слишком простой, нужно минимум 6 символов.',over_email_send_rate_limit:'Лимит писем исчерпан. Отключите подтверждение почты в Supabase или подождите.'}[e.code]||(/Database error/.test(e.message)?'Такой ник уже занят или не выполнен SQL-код (например, нет колонки parent_id).':'Не получилось: '+e.message));
 
 const DEF={acc:'#8b5cf6',bg:'aurora',glass:'on',fx:'on',cols:'2',shape:'soft'};
 let cfg={...DEF};try{cfg={...DEF,...JSON.parse(localStorage.getItem('ar_cfg'))}}catch(e){}
@@ -300,7 +316,6 @@ function settings(){
 }
 paint();
 
-/* Экран «Мои списки» — только статусы и постеры */
 async function listsView(){
  view='lists';
  stop();const mine=++req;
@@ -310,7 +325,7 @@ async function listsView(){
  if(mine!=req)return;
  const u=user();
  if(!u){
-  app.innerHTML=`<h2>Мои списки</h2><p class="dim" style="margin:10px 0 14px">Списки сохраняются в аккаунте. Войдите или создайте аккаунт.</p><div class="bar" style="justify-content:flex-start"><button class="main" id="toProf">Войти в профиль</button></div>`;
+  app.innerHTML=`<h2>Мои списки</h2><p class="dim" style="margin:10px 0 14px">Списки сохраняются в аккаунте. Войдите или создайте аккаунт.</p><div class="bar" style="justify-content:flex-start"><button class="main" id="toProf">Войти в профиль</button></div>${supportCard()}`;
   $('#toProf').onclick=()=>{profile();mark('me')};
   return;
  }
@@ -323,7 +338,6 @@ async function listsView(){
  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;listsView()});
 }
 
-/* Экран «Профиль» — карточка, сводка по спискам, настройки */
 async function profile(){
  view='me';
  stop();const mine=++req;
@@ -333,7 +347,8 @@ async function profile(){
  if(mine!=req)return;
  const u=user();
  if(!u){
-  app.innerHTML=`<form id="f"><h2>Аккаунт</h2><input name="mail" type="email" placeholder="Почта" required autocomplete="email" aria-label="Почта"><input name="pw" type="password" placeholder="Пароль" required minlength="6" autocomplete="current-password" aria-label="Пароль"><input name="nick" placeholder="Ник (только для регистрации)" maxlength="20" aria-label="Ник"><button class="main" name="in">Войти</button><button name="reg">Создать аккаунт</button><p id="err" role="alert"></p></form>`;
+  app.innerHTML=`<form id="f"><h2>Аккаунт</h2><input name="mail" type="email" placeholder="Почта" required autocomplete="email" aria-label="Почта"><input name="pw" type="password" placeholder="Пароль" required minlength="6" autocomplete="current-password" aria-label="Пароль"><input name="nick" placeholder="Ник (только для регистрации)" maxlength="20" aria-label="Ник"><button class="main" name="in">Войти</button><button name="reg">Создать аккаунт</button><p id="err" role="alert"></p></form><div id="supSlot"></div>`;
+  $('#supSlot').innerHTML=supportCard();
   $('#f').onsubmit=async e=>{e.preventDefault();const f=e.target.elements,reg=e.submitter?.name=='reg',nick=f.nick.value.trim(),out=$('#err'),body={email:f.mail.value.trim(),password:f.pw.value};
    if(reg&&!nick)return out.textContent='Придумайте ник.';
    if(reg)body.data={nick};
@@ -358,7 +373,8 @@ async function profile(){
    <h3>Мои списки</h3>
    <p>Сохранено аниме: ${items.length}</p>
    <div class="row"><button class="main" id="openLists">Открыть мои списки</button></div>
- </section>`;
+ </section>
+ ${supportCard()}`;
  $('#out').onclick=async()=>{try{await call('/auth/v1/logout?scope=local',{method:'POST',token:await token()})}catch(e){}keep(null);ME=null;profile()};
  $('#openLists').onclick=()=>{listsView();mark('lists')};
  $('#ph').onchange=e=>{const file=e.target.files[0];if(!file)return;const im=new Image(),url=URL.createObjectURL(file);
@@ -372,17 +388,62 @@ async function social(a){
  const box=$('#soc');if(!box)return;
  await ready;
  let list=[],fail='';
- try{list=await db(`comments?anime_id=eq.${encodeURIComponent(a.id)}&select=*,profiles(nick,avatar,role)&order=created_at.desc&limit=100`)}catch(e){fail=ru(e)}
+ try{list=await db(`comments?anime_id=eq.${encodeURIComponent(a.id)}&select=*,profiles(nick,avatar,role)&order=created_at.desc&limit=200`)}catch(e){fail=ru(e)}
  if(!box.isConnected)return;
  const u=user(),cur=u?.l[a.id]?.st;
- box.innerHTML=`<div class="chips">${ST.map(t=>`<button data-st="${t}" class="${t==cur?'on':''}">${t}</button>`).join('')}</div><h3>Комментарии (${list.length})</h3>${fail?`<p>${esc(fail)}</p>`:''}${u?`<form id="cf"><textarea name="t" required maxlength="500" rows="3" placeholder="Напишите комментарий" aria-label="Комментарий"></textarea><button class="main">Отправить</button></form>`:'<p><button class="main" id="go">Войти, чтобы писать и вести списки</button></p>'}${list.map(c=>`<div class="com">${ava({nick:c.profiles?.nick,p:c.profiles?.avatar})}<div><b>${esc(c.profiles?.nick||'?')}</b>${comBadge(c.profiles?.role)} <small class="dim">${new Date(c.created_at).toLocaleDateString('ru')}</small><p>${esc(c.body)}</p>${c.user_id==u?.id?`<button data-del="${c.id}">Удалить</button>`:''}</div></div>`).join('')}`;
+ let replyTo=null;
+
+ const renderCom=(c,isReply=false)=>{
+   const d=new Date(c.created_at).toLocaleDateString('ru');
+   const canDel=c.user_id==u?.id;
+   return `<div class="com">${ava({nick:c.profiles?.nick,p:c.profiles?.avatar})}<div><b>${esc(c.profiles?.nick||'?')}</b>${comBadge(c.profiles?.role)} <small class="dim">${d}</small><p>${esc(c.body)}</p><div class="com-actions"><button type="button" data-reply="${c.id}" data-nick="${esc(c.profiles?.nick||'')}">Ответить</button>${canDel?`<button type="button" data-del="${c.id}">Удалить</button>`:''}</div></div></div>`;
+ };
+
+ const ids=new Set(list.map(c=>String(c.id)));
+ const roots=[],children={};
+ for(const c of list){
+   const pid=c.parent_id!=null?String(c.parent_id):null;
+   if(pid&&ids.has(pid)){ (children[pid]||=[]).push(c); }
+   else { roots.push(c); }
+ }
+ // ответы внутри ветки по возрастанию времени (сверху старые, снизу новые)
+ for(const k in children) children[k].sort((x,y)=>new Date(x.created_at)-new Date(y.created_at));
+
+ const htmlComments=roots.map(c=>{
+   const kids=(children[String(c.id)]||[]).map(r=>renderCom(r,true)).join('');
+   return `<div class="thread">${renderCom(c)}${kids?`<div class="replies">${kids}</div>`:''}</div>`;
+ }).join('');
+
+ box.innerHTML=`
+ <div class="chips">${ST.map(t=>`<button data-st="${t}" class="${t==cur?'on':''}">${t}</button>`).join('')}</div>
+ <h3>Комментарии (${list.length})</h3>
+ ${fail?`<p>${esc(fail)}</p>`:''}
+ ${u?`<form id="cf">
+   <div id="replyBox" class="reply-box" hidden><span>Ответ для <b id="replyNick"></b></span><button type="button" id="cancelReply">✕</button></div>
+   <textarea name="t" required maxlength="500" rows="3" placeholder="Напишите комментарий" aria-label="Комментарий"></textarea>
+   <button class="main">Отправить</button>
+ </form>`:`<p><button class="main" id="go">Войти, чтобы писать и вести списки</button></p>`}
+ ${htmlComments||'<p class="dim">Комментариев пока нет. Будь первым!</p>'}
+ <p class="dim" style="font-size:12.5px;margin-top:14px">Проблема с сайтом или плеером? <a class="support-link" href="${SUPPORT_URL}" target="_blank" rel="noopener">Написать @${SUPPORT_TG}</a></p>`;
+
  const act=async fn=>{try{await fn();social(a)}catch(e){alert(ru(e))}};
  box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{if(!u)return profile();const t=b.dataset.st;act(async()=>{
   if(cur==t){await db(`lists?user_id=eq.${u.id}&anime_id=eq.${encodeURIComponent(a.id)}`,{method:'DELETE'});delete u.l[a.id]}
   else{const m={id:a.id,t:a.t,img:a.img,s:a.s,ref:a.ref,d:a.d,link:a.link};await db('lists',{method:'POST',prefer:'resolution=merge-duplicates',body:{user_id:u.id,anime_id:a.id,status:t,anime:m}});u.l[a.id]={st:t,a:m}}})});
  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>act(()=>db('comments?id=eq.'+b.dataset.del,{method:'DELETE'})));
+ box.querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>{
+   if(!u)return profile();
+   replyTo={id:b.dataset.reply,nick:b.dataset.nick||'пользователю'};
+   const rb=$('#replyBox');if(rb){rb.hidden=false;$('#replyNick').textContent='@'+replyTo.nick;}
+   const ta=$('#cf textarea');if(ta){ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'});}
+ });
+ if($('#cancelReply'))$('#cancelReply').onclick=()=>{replyTo=null;$('#replyBox').hidden=true;};
  if($('#go'))$('#go').onclick=profile;
- if($('#cf'))$('#cf').onsubmit=e=>{e.preventDefault();const t=e.target.elements.t.value.trim();if(t)act(()=>db('comments',{method:'POST',body:{anime_id:a.id,body:t}}))};
+ if($('#cf'))$('#cf').onsubmit=e=>{e.preventDefault();const t=e.target.elements.t.value.trim();if(!t)return;
+   const body={anime_id:a.id,body:t};
+   if(replyTo)body.parent_id=String(replyTo.id);
+   act(()=>db('comments',{method:'POST',body}));
+ };
 }
 
 const go=()=>{$('#q').value='';home();scrollTo(0,0)};
