@@ -82,6 +82,11 @@ form input,form textarea{width:100%;background:var(--bg)}#cf{max-width:none;marg
 #out{flex:none;align-self:center;padding:12px 18px;border-radius:14px;background:#ffffff0d;border:1.5px solid #8b5cf666;color:#fff;font-weight:600;box-shadow:inset 0 1px 0 #ffffff22}
 #out:hover{border-color:#b18cff;background:#7c4dff22}
 
+.xp-mini{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;max-width:100%}
+.xp-badge{background:linear-gradient(135deg,#6d28d9,#a855f7);padding:3px 10px;border-radius:999px;font-weight:800;color:#fff;font-size:11.5px;white-space:nowrap;box-shadow:0 0 12px #7c4dff66}
+.xp-bar{flex:1;height:7px;border-radius:999px;background:#1a1225;overflow:hidden;min-width:60px;border:1px solid #ffffff0f}
+.xp-fill{height:100%;background:linear-gradient(90deg,#8b5cf6,#ffd25e);border-radius:999px;transition:width .5s ease}
+
 .stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}
 .stat-btn{display:flex;align-items:center;gap:10px;width:100%;padding:14px 14px;border-radius:16px;background:#130e22cc;border:1.5px solid #3c2d66;color:#e8e1ff;font-weight:700;font-size:14.5px;text-align:left;box-shadow:inset 0 1px 0 #ffffff0f;transition:all .2s}
 .stat-btn svg{width:19px;height:19px;flex:none;stroke:#b9a1ff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
@@ -122,6 +127,7 @@ form input,form textarea{width:100%;background:var(--bg)}#cf{max-width:none;marg
 .views-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#b9a1ff;background:#7c4dff22;border:1px solid #7c4dff44;border-radius:999px;padding:3px 10px}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1a1330ee;border:1px solid #7c4dff66;color:#fff;padding:10px 16px;border-radius:14px;font-size:13.5px;z-index:30;box-shadow:0 10px 30px #000a;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
 .toast.show{opacity:1}
+.toast.xp{background:linear-gradient(135deg,#6d28d9,#a855f7);border-color:#ffd25e;color:#fff;font-weight:800;box-shadow:0 10px 30px #000a,0 0 26px #ffd25e55}
 
 .com-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#c4a8ff;margin-left:6px;vertical-align:middle}
 .com-badge svg{width:12px;height:12px;fill:#b18cff}
@@ -186,9 +192,67 @@ const animeCache=new Map();
 let recent=[];try{recent=JSON.parse(localStorage.getItem('ar_recent'))||[]}catch(e){}
 let filterKey='popular';
 let currentAnimeId=null;
-const cacheAnime=a=>{ if(a&&a.id) animeCache.set(a.id,a); return a; };
+
+const XP_PER_MIN=10;
+const XP_LEVEL_STEP=100;
+const levelOf=xp=>Math.floor(xp/XP_LEVEL_STEP)+1;
+const xpInLevel=xp=>xp%XP_LEVEL_STEP;
+let watchState={timerId:null,seconds:0,earned:0,animeId:null};
+
+function currentXP(){
+  if(typeof ME!=='undefined'&&ME)return +ME.xp||0;
+  return parseInt(localStorage.getItem('ar_guest_xp'))||0;
+}
+function updateXpUI(){
+  const el=document.getElementById('xpDisplay');
+  if(!el)return;
+  const xp=currentXP(),lvl=levelOf(xp),inLvl=xpInLevel(xp),pct=Math.round(inLvl/XP_LEVEL_STEP*100);
+  el.innerHTML=`<span class="xp-badge">Ур. ${lvl}</span><div class="xp-bar"><div class="xp-fill" style="width:${pct}%"></div></div><span class="dim" style="font-size:11px">${inLvl}/${XP_LEVEL_STEP}</span>`;
+}
+function xpToast(msg){
+  let el=document.getElementById('xpToast');
+  if(!el){el=document.createElement('div');el.id='xpToast';el.className='toast xp';el.setAttribute('role','status');document.body.append(el)}
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(xpToast._t);
+  xpToast._t=setTimeout(()=>el.classList.remove('show'),2400);
+}
+async function awardXP(n){
+  if(typeof ME!=='undefined'&&ME&&sess){
+    try{
+      const v=await db('rpc/add_xp',{method:'POST',body:{amount:n}});
+      const before=+ME.xp||0;ME.xp=+v||before+n;
+      const lvlNew=levelOf(ME.xp),lvlPrev=levelOf(before);
+      xpToast(lvlNew>lvlPrev?`🎉 Уровень ${lvlNew}! +${n} XP`:`+${n} XP • Ур. ${lvlNew}`);
+      updateXpUI();
+    }catch(e){}
+  }else{
+    const cur=parseInt(localStorage.getItem('ar_guest_xp'))||0;
+    const next=cur+n;
+    try{localStorage.setItem('ar_guest_xp',String(next))}catch(e){}
+    const lvlNew=levelOf(next),lvlPrev=levelOf(cur);
+    xpToast(lvlNew>lvlPrev?`🎉 Уровень ${lvlNew}! +${n} XP`:`+${n} XP • Ур. ${lvlNew}`);
+  }
+}
+function startWatchTimer(a){
+  stopWatchTimer();
+  watchState={timerId:null,seconds:0,earned:0,animeId:a.id};
+  watchState.timerId=setInterval(()=>{
+    if(document.visibilityState!=='visible')return;
+    watchState.seconds++;
+    if(watchState.seconds%60===0){
+      watchState.earned+=XP_PER_MIN;
+      awardXP(XP_PER_MIN);
+    }
+  },1000);
+}
+function stopWatchTimer(){
+  if(watchState.timerId){clearInterval(watchState.timerId);watchState.timerId=null;}
+  watchState.seconds=0;watchState.earned=0;watchState.animeId=null;
+}
+
+const cacheAnime=a=>{if(a&&a.id)animeCache.set(a.id,a);return a};
 const poster=a=>`<div class="poster" style="background:linear-gradient(160deg,hsl(${a.h},75%,62%),hsl(${a.h+60},60%,24%))">${a.k}</div>`;
-function stop(){cancelAnimationFrame(timer);const v=app.querySelector('video');if(v)v.pause()}
+function stop(){cancelAnimationFrame(timer);const v=app.querySelector('video');if(v)v.pause();stopWatchTimer()}
 
 const META_DEF={title:'ANIME RUMS',desc:'Смотреть аниме онлайн без рекламы и всплывающих окон.',img:'https://animerums.online/logo.png',url:'https://animerums.online/'};
 function setMeta({title,desc,img,url}){
@@ -483,7 +547,7 @@ async function info(a){
  <div class="info">${a.img?`<img src="${esc(a.img)}" alt="">`:''}<div><h2>${esc(a.t)}</h2><div class="info-head-row"><p class="dim">${esc([a.s,x.eps&&'серий: '+x.eps].filter(Boolean).join(', '))}</p><span id="viewsBadge" class="views-badge" hidden></span></div><p>${esc(x.d||'Описания на русском пока нет.')}</p></div></div>
  <div id="pl"></div><div id="soc"></div>`;
  $('#pl').innerHTML=src
-  ?`<h3>Смотреть онлайн</h3><div class="screen"><iframe src="${esc(src)}" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" title="Плеер Kodik"></iframe></div><p class="dim">Плеер Kodik сам находит доступные серии и озвучки по ID Shikimori.</p>`
+  ?`<h3>Смотреть онлайн</h3><div class="screen"><iframe src="${esc(src)}" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" title="Плеер Kodik"></iframe></div><p class="dim">Плеер Kodik сам находит доступные серии и озвучки по ID Shikimori. За каждую минуту просмотра — +10 XP.</p>`
   :'<p class="dim">Видео пока нет.</p>';
  $('#back').onclick=()=>{setHash(null);currentAnimeId=null;goBackView()};
  $('#share').onclick=async()=>{
@@ -504,6 +568,7 @@ async function info(a){
   const n=+v;
   if(vb&&Number.isFinite(n)&&n>=0){vb.hidden=false;vb.textContent='👁 '+n+' просмотров'}
  }).catch(()=>{});
+ if(src) startWatchTimer(a);
  social(a);
  scrollTo(0,0);
 }
@@ -531,7 +596,7 @@ async function loadMe(){
  await token();const id=sess.id;
  const [p,l]=await Promise.all([db('profiles?id=eq.'+id),db('lists?user_id=eq.'+id)]);
  if(!p[0])throw Error('Профиль не найден.');
- ME={id,nick:p[0].nick,p:p[0].avatar,role:p[0].role||'user',l:Object.fromEntries(l.map(x=>[x.anime_id,{st:x.status,a:x.anime}]))};
+ ME={id,nick:p[0].nick,p:p[0].avatar,role:p[0].role||'user',xp:+p[0].xp||0,l:Object.fromEntries(l.map(x=>[x.anime_id,{st:x.status,a:x.anime}]))};
 }
 let ready=loadMe().catch(()=>{});
 const user=()=>ME;
@@ -545,7 +610,7 @@ const SHIELD=`<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2
 const ROLE={owner:['Владелец','',CROWN],admin:['Админ','admin',SHIELD],tester:['Тестер','tester',FLASK],user:null};
 const roleLine=r=>{const x=ROLE[r];return x?`<div class="role-line ${x[1]}">${x[2]}<span>${x[0]}</span></div>`:''};
 const comBadge=r=>{const x=ROLE[r];return x?`<span class="com-badge">${x[2]}${x[0]}</span>`:''};
-const ru=e=>({invalid_credentials:'Неверная почта или пароль.',email_not_confirmed:'Почта не подтверждена. Откройте письмо от Supabase.',user_already_exists:'Эта почта уже зарегистрирована.',weak_password:'Пароль слишком простой, нужно минимум 6 символов.',over_email_send_rate_limit:'Лимит писем исчерпан. Отключите подтверждение почты в Supabase или подождите.'}[e.code]||(/Database error/.test(e.message)?'Ошибка базы: проверь, что выполнен SQL из инструкции (parent_id, delete_comment_safe, anime_views).':'Не получилось: '+e.message));
+const ru=e=>({invalid_credentials:'Неверная почта или пароль.',email_not_confirmed:'Почта не подтверждена. Откройте письмо от Supabase.',user_already_exists:'Эта почта уже зарегистрирована.',weak_password:'Пароль слишком простой, нужно минимум 6 символов.',over_email_send_rate_limit:'Лимит писем исчерпан. Отключите подтверждение почты в Supabase или подождите.'}[e.code]||(/Database error/.test(e.message)?'Ошибка базы: проверь, что выполнен SQL (parent_id, delete_comment_safe, anime_views, add_xp).':'Не получилось: '+e.message));
 
 const DEF={acc:'#8b5cf6',bg:'aurora',glass:'on',fx:'on',cols:'2',shape:'soft'};
 let cfg={...DEF};try{cfg={...DEF,...JSON.parse(localStorage.getItem('ar_cfg'))}}catch(e){}
@@ -589,7 +654,8 @@ async function profile(){
  if(mine!=req)return;
  const u=user();
  if(!u){
-  app.innerHTML=`<form id="f"><h2>Аккаунт</h2><input name="mail" type="email" placeholder="Почта" required autocomplete="email" aria-label="Почта"><input name="pw" type="password" placeholder="Пароль" required minlength="6" autocomplete="current-password" aria-label="Пароль"><input name="nick" placeholder="Ник (только для регистрации)" maxlength="20" aria-label="Ник"><button class="main" name="in">Войти</button><button name="reg">Создать аккаунт</button><p id="err" role="alert"></p></form><div id="supSlot"></div>`;
+  const guestXp=parseInt(localStorage.getItem('ar_guest_xp'))||0;
+  app.innerHTML=`<form id="f"><h2>Аккаунт</h2>${guestXp>0?`<p style="margin-bottom:8px">На этом устройстве: <b>Ур. ${levelOf(guestXp)}</b> • ${guestXp} XP<br><small class="dim">Войдите, чтобы сохранить XP в аккаунте.</small></p>`:''}<input name="mail" type="email" placeholder="Почта" required autocomplete="email" aria-label="Почта"><input name="pw" type="password" placeholder="Пароль" required minlength="6" autocomplete="current-password" aria-label="Пароль"><input name="nick" placeholder="Ник (только для регистрации)" maxlength="20" aria-label="Ник"><button class="main" name="in">Войти</button><button name="reg">Создать аккаунт</button><p id="err" role="alert"></p></form><div id="supSlot"></div>`;
   $('#supSlot').innerHTML=supportCard();
   $('#f').onsubmit=async e=>{e.preventDefault();const f=e.target.elements,reg=e.submitter?.name=='reg',nick=f.nick.value.trim(),out=$('#err'),body={email:f.mail.value.trim(),password:f.pw.value};
    if(reg&&!nick)return out.textContent='Придумайте ник.';
@@ -607,6 +673,7 @@ async function profile(){
    <div class="prof-info">
      <div class="prof-name">${esc(u.nick)}</div>
      ${roleLine(u.role)}
+     <div class="xp-mini" id="xpDisplay"></div>
      <div><label class="pick">Сменить фото <svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><input id="ph" type="file" accept="image/*" hidden></label></div>
    </div>
    <button id="out">Выйти</button>
@@ -617,6 +684,7 @@ async function profile(){
    <div class="row"><button class="main" id="openLists">Открыть мои списки</button></div>
  </section>
  ${supportCard()}`;
+ updateXpUI();
  $('#out').onclick=async()=>{try{await call('/auth/v1/logout?scope=local',{method:'POST',token:await token()})}catch(e){}keep(null);ME=null;profile()};
  $('#openLists').onclick=()=>{listsView();mark('lists')};
  $('#ph').onchange=e=>{const file=e.target.files[0];if(!file)return;const im=new Image(),url=URL.createObjectURL(file);
