@@ -2,22 +2,22 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ANIME RUMS</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Onest:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0b0e;--card:#17171d;--line:#272730;--ink:#fff;--dim:#a6a6b3;--acc:#7c4dff;--sun:#b9a1ff;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-body{background:radial-gradient(600px 400px at 100% 10%,color-mix(in srgb,var(--acc) 33%,transparent),transparent),radial-gradient(500px 400px at 0 70%,#a3206a40,transparent),var(--bg);background-attachment:fixed;color:var(--ink);font:15px/1.5 Onest,system-ui,sans-serif;padding-bottom:calc(110px + env(safe-area-inset-bottom));overflow-x:hidden}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Onest,system-ui,sans-serif;padding-bottom:calc(96px + env(safe-area-inset-bottom));overflow-x:hidden}
 h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.25;overflow-wrap:anywhere}
 h3{font-size:17px;margin:24px 0 10px}
-header{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:calc(12px + env(safe-area-inset-top)) max(16px,calc((100% - 1068px)/2)) 12px;background:#0b0b0ef5;border-bottom:1px solid var(--line);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%)}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:calc(12px + env(safe-area-inset-top)) max(16px,calc((100% - 1068px)/2)) 12px;background:var(--bg);border-bottom:1px solid var(--line)}
 #logo{font-size:21px;font-weight:800;color:#fff;margin-right:auto;cursor:pointer;white-space:nowrap}
 header input{order:3;width:100%}
 main{max-width:1100px;margin:auto;padding:16px}
-input,button,textarea{font:inherit;color:var(--ink);background:#ffffff12;border:1px solid #ffffff24;border-radius:12px;padding:11px 16px;max-width:100%;backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 #ffffff30}
+input,button,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 16px;max-width:100%}
 button{cursor:pointer;font-weight:600;transition:transform .15s,background-color .2s}button:active{transform:scale(.95)}
-button.main,.chips .on{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 75%,#fff),var(--acc));border-color:var(--acc)}
+button.main,.chips .on{background:var(--acc);border-color:var(--acc)}
 #add{width:44px;height:44px;padding:0;border-radius:50%;font-size:20px}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 a{color:var(--sun)}.dim{color:var(--dim)}
@@ -40,60 +40,42 @@ a{color:var(--sun)}.dim{color:var(--dim)}
 .item small{display:block;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grid:empty{min-height:240px;border-radius:12px;background:var(--card);animation:fade 1s infinite alternate}
 .bar{display:flex;justify-content:center;gap:10px;margin:16px 0;flex-wrap:wrap}
-.info{display:grid;gap:16px;justify-items:center;margin-bottom:20px;animation:rise .5s both}.info img{width:160px;max-height:240px;object-fit:cover;border-radius:14px}.info>div{width:100%}
+.info{display:grid;gap:16px;justify-items:center;margin-bottom:20px;animation:rise .5s both}.info img{width:200px;border-radius:14px}.info>div{width:100%}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}.chips button{padding:11px 6px;font-size:14px}
 form{display:grid;gap:12px;max-width:420px;margin:12px auto;padding:20px;background:var(--card);border-radius:16px}
 form input,form textarea{width:100%;background:var(--bg)}#cf{max-width:none;margin:0 0 8px;padding:0;background:none}#cf textarea{background:var(--card)}
 .ava{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--acc);display:grid;place-items:center;font-weight:600;flex:none}
 .prof{display:flex;gap:14px;align-items:center}.prof>div{flex:1;min-width:0}.prof .ava{width:80px;height:80px;font-size:30px}.pick{color:var(--sun);cursor:pointer}
 .com{display:flex;gap:10px;margin:14px 0;padding:12px;background:var(--card);border-radius:14px}.com>div{min-width:0;overflow-wrap:anywhere}.com button{font-size:12px;padding:4px 10px;margin-top:6px}
-nav{position:fixed;z-index:30;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:6px;border:1px solid #ffffff2e;border-radius:40px;background:#ffffff14;backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 1px #ffffff55,0 12px 32px #000a}
-nav button{position:relative;z-index:1;background:none;border:0;border-radius:32px;padding:13px 0;font-size:13px;white-space:nowrap;color:#c9c9d6;transition:color .3s}
+.screen{position:relative;background:#000;border-radius:12px;overflow:hidden;margin:12px 0;aspect-ratio:16/9;box-shadow:0 20px 50px -15px #000}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+nav{position:fixed;z-index:6;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#101015;border-top:1px solid var(--line);padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
+nav button{background:none;border:0;padding:10px 0;font-size:13px;white-space:nowrap}nav .find{background:var(--acc)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;opacity:.5}
+@media(min-width:700px){header input{order:0;width:280px}.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:24px 16px}.info{grid-template-columns:220px 1fr;justify-items:start}.info img{width:220px}}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+@keyframes fade{from{opacity:.3}}
+@keyframes zoom{to{transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#fx{display:none}}
+
+body{background:radial-gradient(600px 400px at 100% 10%,color-mix(in srgb,var(--acc) 33%,transparent),transparent),radial-gradient(500px 400px at 0 70%,#a3206a40,transparent),var(--bg);background-attachment:fixed}
+header,nav,input,button,form,.com,.tags span{background-color:#ffffff12;border-color:#ffffff24;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);box-shadow:inset 0 1px 0 #ffffff30,inset 0 -1px 0 #ffffff0d}
+header{background:#0b0b0e80}
+button.main,.chips .on{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 75%,#fff),var(--acc))}
+.item,nav button,.dots button{box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.item{background:none}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:auto;padding:6px;gap:0;border:1px solid #ffffff2e;border-radius:40px;background:#ffffff14;box-shadow:inset 0 1px 1px #ffffff55,0 12px 32px #000a}
+nav button,nav .find{position:relative;z-index:1;background:none;border-radius:32px;padding:13px 0;color:#c9c9d6;transition:color .3s}
 nav button.on{color:#fff}
 #ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:32px;background:linear-gradient(160deg,#ffffff4d,color-mix(in srgb,var(--acc) 40%,transparent) 45%,color-mix(in srgb,var(--acc) 65%,transparent));box-shadow:inset 0 1px 1px #fff9,inset 0 -2px 6px #ffffff33,0 4px 16px var(--acc);transition:transform .55s cubic-bezier(.34,1.45,.5,1)}
 #ind.go{animation:squish .55s}
 @keyframes squish{40%{scale:1.25 .85}}
-@media(min-width:700px){header input{order:0;width:280px}.grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:24px 16px}.info{grid-template-columns:180px 1fr;justify-items:start;align-items:start}.info img{width:180px}}
-@keyframes rise{from{opacity:0;transform:translateY(20px)}}
-@keyframes fade{from{opacity:.3}}
-@keyframes zoom{to{transform:scale(1.1)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-.an-player{background:linear-gradient(180deg,#15151cf2,#0e0e13f2);border:1px solid #ffffff22;border-radius:22px;padding:14px;margin:14px 0;box-shadow:0 16px 40px #0008,inset 0 1px 0 #ffffff1f}
-.p-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.p-title{font-family:Unbounded,sans-serif;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.p-badge{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--acc) 26%,#121218);border:1px solid color-mix(in srgb,var(--acc) 65%,#fff3);font-size:12px;font-weight:700;color:#e8ddff}
-.p-sub{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.p-pill{padding:5px 11px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff1f;font-size:12px;color:#d5d5e2}
-.p-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#35d07f;margin-right:6px}
-.p-stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:1px solid #ffffff1a}
-.p-stage video,.p-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
-.big-play{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;background:#0f0f16cc;border:1.5px solid #ffffff55;color:#fff;font-size:28px;display:grid;place-items:center;z-index:3;backdrop-filter:blur(8px);transition:transform .2s,opacity .2s}
-.big-play.hide{opacity:0;pointer-events:none;transform:scale(.8)}
-.p-ctrl{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:26px 10px 8px;background:linear-gradient(transparent,#000e);display:flex;flex-direction:column;gap:6px}
-.p-seek{width:100%;height:4px;accent-color:var(--acc);cursor:pointer}
-.p-row{display:flex;align-items:center;gap:8px}
-.p-btn{width:36px;height:36px;padding:0;border-radius:50%;background:#ffffff18;border:1px solid #ffffff22;display:grid;place-items:center;font-size:15px;color:#fff}
-.p-time{font-size:12px;color:#d7d7e5;margin-right:auto;font-variant-numeric:tabular-nums}
-.p-progress-wrap{display:flex;align-items:center;gap:10px;margin:12px 0 10px}
-.p-bar{flex:1;height:6px;border-radius:99px;background:#ffffff1c;overflow:hidden}
-.p-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc),var(--sun));border-radius:99px;transition:width .3s}
-.p-count{font-size:12px;color:var(--dim);white-space:nowrap}
-.p-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.p-src{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 80%,#fff),var(--acc));font-size:13px;font-weight:700;color:#fff}
-.p-q{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
-.p-q button{padding:6px 10px;font-size:12px;border-radius:10px;background:#ffffff12;border:1px solid #ffffff1f}
-.p-q button.on{background:var(--acc);border-color:var(--acc)}
-.ep-grid{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}.ep-grid::-webkit-scrollbar{display:none}
-.ep-grid button{flex:none;min-width:44px;height:44px;padding:0 10px;border-radius:12px;background:#ffffff10;border:1px solid #ffffff18;font-weight:700;font-size:14px;color:#dcdce8}
-.ep-grid button.on{background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 80%,#fff),var(--acc));border-color:transparent;color:#fff;box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 50%,transparent)}
-.dub-head{display:flex;align-items:center;justify-content:space-between;margin:14px 0 8px;color:var(--dim);font-size:12px;letter-spacing:.06em;font-weight:600}
-.dub-list{display:flex;gap:8px;flex-wrap:wrap}
-.dub-list button{padding:8px 12px;border-radius:12px;background:#ffffff10;border:1px solid #ffffff1c;font-size:13px}
-.dub-list button.on{background:color-mix(in srgb,var(--acc) 30%,#181820);border-color:var(--acc);color:#fff}
-.p-empty{padding:28px 14px;text-align:center;color:var(--dim)}
-.kdk-box{display:grid;gap:10px;justify-items:center;padding:20px 10px;text-align:center}
-.kdk-box input{width:100%;max-width:340px}
+.set{margin-top:24px;padding:16px;border-radius:18px;background:#ffffff0d;border:1px solid #ffffff1f}.set h3{margin-top:0}.set p{margin:14px 0 6px;color:var(--dim);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{padding:9px 14px}.row button.on{background:var(--acc)}.row .sw{width:38px;height:38px;padding:0;border-radius:50%}.sw.on{outline:3px solid #fff;outline-offset:2px}
+html[data-bg="black"] body{background:#000}html[data-bg="night"] body{background:linear-gradient(160deg,#0b1a33,#05070f 60%);background-attachment:fixed}
+html[data-glass="off"] :is(header,nav,input,button,form,.com,.tags span){-webkit-backdrop-filter:none;backdrop-filter:none}html[data-glass="off"] :is(header,nav){background:#111116}
+html[data-fx="off"] #fx{display:none}html[data-fx="off"] *{animation:none!important}
+html[data-cols="2"] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-shape="square"] :is(.poster,.info img){border-radius:2px}html[data-shape="round"] :is(.poster,.info img){border-radius:24px}
 </style>
 </head>
 <body>
@@ -103,133 +85,118 @@ nav button.on{color:#fff}
 <button id="add" aria-label="Профиль">☺</button>
 </header>
 <main id="app"></main>
+<canvas id="fx" aria-hidden="true"></canvas>
 <nav><span id="ind" aria-hidden="true"></span><button id="home">Главная</button><button id="fnd">Поиск</button><button id="lists">Мои списки</button><button id="me">Профиль</button></nav>
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),app=$('#app');
+const load=(k)=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const poster=a=>`<div class="poster" style="background:linear-gradient(160deg,hsl(${a.h||280},75%,62%),hsl(${(a.h||280)+60},60%,24%))">${a.k||'映'}</div>`;
-let cfg={kdk:''};try{cfg={...cfg,...JSON.parse(localStorage.getItem('ar_cfg'))}}catch(e){}
-let hls=null;
-function destroyPlayer(){if(hls){try{hls.destroy()}catch(e){}hls=null}const v=$('#vid');if(v){try{v.pause();v.removeAttribute('src');v.load()}catch(e){}}}
-function stop(){destroyPlayer()}
+let timer;
+const poster=a=>`<div class="poster" style="background:linear-gradient(160deg,hsl(${a.h},75%,62%),hsl(${a.h+60},60%,24%))">${a.k}</div>`;
 
-const SH='https://shikimori.io';let cat=[],page=1,req=0,wait,note='',timer;
-async function get(u,o){const r=await fetch(u,{...o,signal:AbortSignal.timeout(8000)});if(!r.ok)throw 1;return r.json()}
+function stop(){cancelAnimationFrame(timer);const v=app.querySelector('video');if(v)v.pause()}
+
+const SH='https://shikimori.io';
+let cat=[],page=1,req=0,wait,note='',shDown=false;
+async function get(u,o,ms=6000){const r=await fetch(u,{...o,signal:AbortSignal.timeout(ms)});if(!r.ok)throw 1;return r.json()}
 const img=u=>u?(u.startsWith('http')?u:SH+u):'';
+const clean=t=>(t||'').replace(/<[^>]*>|\[[^\]]*\]/g,'');
+async function shiki(path){
+ if(shDown)throw 1;
+ try{return await get(SH+path,{},2500)}catch(e){shDown=true;throw e}
+}
+async function ruNames(list){
+ const ids=list.filter(a=>a.ref).map(a=>`"${a.ref}"`).join(' ');if(!ids)return;
+ const q=`SELECT ?m ?l ?w WHERE{VALUES ?m{${ids}} ?i wdt:P4086 ?m. OPTIONAL{?i rdfs:label ?l FILTER(lang(?l)="ru")} OPTIONAL{?w schema:about ?i;schema:isPartOf <https://ru.wikipedia.org/>}}`;
+ try{
+  const j=await get('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(q),{},4000);
+  for(const x of j.results.bindings){const a=list.find(a=>a.ref==x.m.value);if(a){if(x.l)a.t=x.l.value;if(x.w)a.w=x.w.value}}
+ }catch(e){}
+}
+async function ruIds(q){
+ const api='https://www.wikidata.org/w/api.php?format=json&origin=*&';
+ const s=await get(api+'action=query&list=search&srlimit=20&srsearch='+encodeURIComponent(q+' haswbstatement:P4086'));
+ const ids=s.query.search.map(x=>x.title);if(!ids.length)return [];
+ const e=await get(api+'action=wbgetentities&props=claims&ids='+ids.join('|'));
+ return ids.map(i=>+e.entities[i]?.claims?.P4086?.[0]?.mainsnak?.datavalue?.value).filter(Boolean);
+}
 async function find(q,n){
  try{
-  const l=await get(`${SH}/api/animes?limit=24&page=${n}&censored=true&${q?'search='+encodeURIComponent(q):'order=popularity&status=ongoing'}`);
-  note='Данные: Shikimori';
-  return l.map(a=>({id:'s'+a.id,t:a.russian||a.name,en:a.name,img:img(a.image?.original),s:[a.aired_on?.slice(0,4),a.score>0?'★ '+a.score:''].filter(Boolean).join(', '),ref:a.id}));
- }catch(e){
-  const query=`query($p:Int,$q:String){Page(page:$p,perPage:24){media(type:ANIME,isAdult:false,search:$q,sort:${q?'SEARCH_MATCH':'TRENDING_DESC'}){id title{romaji english}coverImage{large}seasonYear description(asHtml:false)siteUrl}}}`;
-  const j=await get('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,variables:{p:n,q:q||undefined}})});
-  note='Данные: AniList';
-  return j.data.Page.media.map(m=>({id:'a'+m.id,t:m.title.english||m.title.romaji,en:m.title.romaji,img:m.coverImage.large,s:String(m.seasonYear||''),d:m.description,link:m.siteUrl}));
- }
+  const l=await shiki(`/api/animes?limit=24&page=${n}&censored=true&${q?'search='+encodeURIComponent(q):'order=popularity&status=ongoing'}`);
+  note='';
+  return l.map(a=>({id:'s'+a.id,t:a.russian||a.name,img:img(a.image?.original),s:[a.aired_on?.slice(0,4),a.score>0?'★ '+a.score:''].filter(Boolean).join(', '),ref:a.id}));
+ }catch(e){}
+ const v={p:n};
+ if(/[а-яё]/i.test(q)){v.ids=await ruIds(q);if(!v.ids.length||n>1)return []}else if(q)v.q=q;
+ const query=`query($p:Int,$q:String,$ids:[Int]){Page(page:$p,perPage:24){media(type:ANIME,isAdult:false,search:$q,idMal_in:$ids,sort:${q?'POPULARITY_DESC':'TRENDING_DESC'}){id idMal title{romaji english}coverImage{large}seasonYear averageScore episodes}}}`;
+ const j=await get('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,variables:v})});
+ const l=j.data.Page.media.map(m=>({id:m.idMal?'s'+m.idMal:'a'+m.id,ref:m.idMal,t:m.title.english||m.title.romaji,img:m.coverImage.large,s:[m.seasonYear,m.averageScore?'★ '+(m.averageScore/10).toFixed(1):''].filter(Boolean).join(', '),eps:m.episodes}));
+ await ruNames(l);note='';
+ return l;
 }
-const card=a=>`<button class="item" data-open="${a.id}">${a.img?`<img class="poster" loading="lazy" src="${esc(a.img)}" alt="">`:poster(a)}<b>${esc(a.t)}</b><small>${esc(a.s||'')}</small></button>`;
-function home(){stop();app.innerHTML=`<div id="top"></div><p class="dim" id="st"></p><div class="grid" id="grid"></div><div class="bar"><button id="more" hidden>Показать ещё</button></div>`;catalog(1)}
+async function detail(a){
+ if(a.x)return a.x;
+ const x={d:'',eps:a.eps};
+ if(a.ref&&!shDown)try{
+  const j=await shiki('/api/animes/'+a.ref);
+  x.d=clean(j.description);x.eps=j.episodes_aired||j.episodes;
+ }catch(e){}
+ if(!x.d){
+  if(!a.w&&a.ref)await ruNames([a]);
+  if(a.w)try{x.d=(await get('https://ru.wikipedia.org/api/rest_v1/page/summary/'+a.w.split('/wiki/')[1],{},4000)).extract}catch(e){}
+ }
+ return a.x=x;
+}
+const card=a=>`<button class="item" data-open="${a.id}">${a.img?`<img class="poster" loading="lazy" src="${esc(a.img)}" alt="">`:poster({k:'映',h:a.h||280})}<b>${esc(a.t)}</b><small>${esc(a.s||a.g||'')}</small></button>`;
+function home(){
+ stop();
+ app.innerHTML=`<div id="top"></div><p class="dim" id="st"></p><div class="grid" id="grid"></div><div class="bar"><button id="more" hidden>Показать ещё</button></div>`;
+ catalog(1);
+}
 let si=0,auto;
 async function slide(i){
  clearTimeout(auto);const top=$('#top');if(!top||!top.isConnected)return;
  if($('#q').value.trim()||!cat.length){top.innerHTML='';return}
  const list=cat.slice(0,5);si=i%list.length;const f=list[si];
- if(f.ref&&!f.x)try{f.x=await get(SH+'/api/animes/'+f.ref)}catch(e){}
+ await detail(f);
  if(!top.isConnected||si!=i%list.length)return;
- const x=f.x||{},d=(x.description||f.d||'').replace(/<[^>]*>|\[[^\]]*\]/g,'');
- const tags=[x.score>0&&'★ '+x.score,x.kind=='tv'&&'ТВ сериал',x.aired_on?.slice(0,4),x.episodes_aired&&x.episodes_aired+' / '+(x.episodes||'?')+' эп.'].filter(Boolean);
- top.innerHTML=`<section class="banner">${f.img?`<img class="bg" src="${esc(f.img)}" alt="">`:''}<div><div class="tags">${(tags.length?tags:[f.s]).filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</div><h2>${esc(f.t)}</h2><p class="desc">${esc(d)}</p><div class="act"><button class="main" data-open="${f.id}">▶ Смотреть</button><button data-open="${f.id}">Подробнее</button></div><div class="dots">${list.map((_,k)=>`<button data-s="${k}" class="${k==si?'on':''}" aria-label="Слайд ${k+1}"></button>`).join('')}</div></div></section><br>`;
+ const d=f.x.d,tags=[f.s,f.x.eps&&f.x.eps+' эп.'];
+ top.innerHTML=`<section class="banner">${f.img?`<img class="bg" src="${esc(f.img)}" alt="">`:''}<div><div class="tags">${tags.filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</div><h2>${esc(f.t)}</h2><p class="desc">${esc(d)}</p><div class="act"><button class="main" data-open="${f.id}">▶ Смотреть</button><button data-open="${f.id}">Подробнее</button></div><div class="dots">${list.map((_,k)=>`<button data-s="${k}" class="${k==si?'on':''}" aria-label="Слайд ${k+1}"></button>`).join('')}</div></div></section><br>`;
  auto=setTimeout(()=>slide(si+1),7000);
 }
 async function catalog(n){
- const me=++req,st=$('#st'),grid=$('#grid'),more=$('#more');st.textContent='Загрузка…';more.hidden=true;
+ const me=++req,st=$('#st'),grid=$('#grid'),more=$('#more');
+ st.textContent='Загрузка…';more.hidden=true;
+ const home1=n==1&&!$('#q').value.trim();
+ if(home1)try{const c=JSON.parse(localStorage.getItem('ar_cache'));if(c?.length){cat=c;grid.innerHTML=c.map(card).join('');st.textContent='';slide(0)}}catch(e){}
  try{
-  const l=await find($('#q').value.trim(),n);if(me!=req||!grid.isConnected)return;if(n==1)cat=[];
-  page=n;cat.push(...l);grid.innerHTML=cat.map(card).join('');if(n==1)slide(0);
+  const l=await find($('#q').value.trim(),n);
+  if(me!=req||!grid.isConnected)return;
+  if(n==1){cat=[]}
+  page=n;cat.push(...l);if(home1)try{localStorage.setItem('ar_cache',JSON.stringify(l))}catch(e){}grid.innerHTML=cat.map(card).join('');[...grid.children].forEach((el,i)=>el.style.setProperty('--i',i%24<12?i%24:12));
+  if(n==1)slide(0);
   st.textContent=cat.length?note:'Ничего не найдено.';more.hidden=l.length<24;more.onclick=()=>catalog(page+1);
- }catch(e){if(me==req&&st.isConnected){st.textContent='Каталог не загрузился. ';const b=document.createElement('button');b.textContent='Повторить';b.onclick=()=>catalog(n);st.append(b)}}
+ }catch(e){if(me==req&&st.isConnected){st.textContent='Каталог не загрузился. Проверьте интернет. ';const b=document.createElement('button');b.textContent='Повторить';b.onclick=()=>catalog(n);st.append(b)}}
 }
 async function info(a){
- stop();app.innerHTML='<p class="dim">Загрузка…</p>';const me=++req;let d=a.d,link=a.link,eps='';
- if(a.ref)try{const x=await get(SH+'/api/animes/'+a.ref);d=x.description;link=SH+x.url;eps=x.episodes_aired||x.episodes||''}catch(e){}
+ stop();
+ app.innerHTML='<p class="dim">Загрузка…</p>';
+ const me=++req;
+ const x=await detail(a);
  if(me!=req)return;
- app.innerHTML=`<div class="bar"><button id="back">Назад</button></div><div class="info">${a.img?`<img src="${esc(a.img)}" alt="">`:poster(a)}<div><h2>${esc(a.t)}</h2><p class="dim">${esc([a.s,eps&&'серий: '+eps].filter(Boolean).join(', '))}</p><p>${esc((d||'Описания пока нет.').replace(/<[^>]*>|\[[^\]]*\]/g,''))}</p></div></div><div id="player-box"></div><div id="soc"></div><div class="bar">${link?`<a href="${esc(link)}" target="_blank" rel="noopener">Страница в базе</a>`:''}</div>`;
- $('#back').onclick=home;initPlayer(a);social(a);scrollTo(0,0);
+ const src=a.ref?`https://kodikplayer.com/find-player?shikimoriID=${encodeURIComponent(a.ref)}`:'';
+ app.innerHTML=`<div class="bar"><button id="back">Назад</button></div>
+ <div class="info">${a.img?`<img src="${esc(a.img)}" alt="">`:''}<div><h2>${esc(a.t)}</h2><p class="dim">${esc([a.s,x.eps&&'серий: '+x.eps].filter(Boolean).join(', '))}</p><p>${esc(x.d||'Описания на русском пока нет.')}</p></div></div>
+ <div id="pl"></div><div id="soc"></div>`;
+ $('#pl').innerHTML=src
+  ?`<h3>Смотреть онлайн</h3><div class="screen"><iframe src="${esc(src)}" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" title="Плеер Kodik"></iframe></div><p class="dim">Плеер Kodik сам находит доступные серии и озвучки по ID Shikimori.</p>`
+  :'<p class="dim">Видео пока нет.</p>';
+ $('#back').onclick=home;
+ social(a);
+ scrollTo(0,0);
 }
 
-/* === ПЛЕЕР === */
-async function fromAnilibria(title){
- try{
-  const r=await fetch('https://api.anilibria.tv/v3/title/search?search='+encodeURIComponent(title)+'&limit=5',{signal:AbortSignal.timeout(7000)});
-  if(!r.ok)return null;const j=await r.json(),list=j.list||[];if(!list.length)return null;
-  const rel=list[0],host=rel.player?.host||'https://cache.libria.fun',qmap={fhd:'1080',hd:'720',sd:'480'},eps=[];
-  for(const [k,v] of Object.entries(rel.player?.list||{})){
-   const links={};for(const [q,p] of Object.entries(v.hls||{}))if(p)links[qmap[q]||q]=p.startsWith('http')?p:host+p;
-   if(Object.keys(links).length)eps.push({num:+k||k,links});
-  }
-  if(!eps.length)return null;eps.sort((a,b)=>(+a.num||0)-(+b.num||0));
-  return [{provider:'Anilibria',dub:(rel.team?.voice?.join(', ')||'Anilibria'),eps}];
- }catch(e){return null}
-}
-async function fetchProxied(url){
- const tries=[url,'https://api.allorigins.win/raw?url='+encodeURIComponent(url),'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(url)];
- for(const u of tries){try{const r=await fetch(u,{signal:AbortSignal.timeout(8000)});if(r.ok)return await r.json()}catch(e){}}
- return null;
-}
-async function kodikSearch(a,token){
- if(!token)return null;
- const q=a.ref?`shikimori_id=${a.ref}`:`title=${encodeURIComponent(a.t)}`;
- const j=await fetchProxied(`https://kodikapi.com/search?token=${encodeURIComponent(token)}&${q}&limit=1`);
- const l=j?.results?.[0]?.link;
- if(!l)return null;return l.startsWith('http')?l:(l.startsWith('//')?'https:'+l:'https://kodik.info'+l);
-}
-let P={a:null,sources:[],src:0,ep:0,q:'',filter:''};
-async function initPlayer(a){
- const box=$('#player-box');if(!box)return;
- box.innerHTML='<div class="an-player"><div class="p-empty">Ищем серии и озвучки…</div></div>';
- const clean=t=>t.replace(/\s*\(\d+.*?\)|\s*ТВ-?\d*|\s*OVA.*$/i,'').trim();
- const titles=[a.t,a.en].filter(Boolean).map(clean);
- let srcA=null;
- for(const t of titles){if(!t)continue;srcA=await fromAnilibria(t);if(srcA)break}
- if(!box.isConnected)return;
- if(srcA&&srcA.length){P={a,sources:srcA,src:0,ep:0,q:'',filter:''};renderPlayer();return}
- const token=(cfg.kdk||'').trim();
- if(token){
-  const link=await kodikSearch(a,token);
-  if(!box.isConnected)return;
-  if(link){box.innerHTML=`<div class="an-player"><div class="p-top"><div class="p-title">${esc(a.t)}</div><div class="p-badge">▶ Kodik | HD</div></div><div class="p-stage"><iframe src="${esc(link)}" allowfullscreen allow="autoplay;fullscreen;encrypted-media;picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe></div></div>`;return}
- }
- box.innerHTML=`<div class="an-player"><div class="kdk-box"><b>В Anilibria этого аниме нет.</b><span class="dim">Для Kodik нужен бесплатный токен (1 минута).</span><a class="main" href="https://bd.kodik.info/" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;border-radius:12px;text-decoration:none">Получить токен</a><input id="kdk-t" placeholder="Вставьте токен Kodik" value="${esc(cfg.kdk||'')}"><button class="main" id="kdk-go">Сохранить и смотреть</button><div class="bar"><a class="main" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;border-radius:12px;text-decoration:none" href="https://animeon.cc/search?q=${encodeURIComponent(a.t)}">Открыть на AnimeOn</a><a class="main" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;border-radius:12px;text-decoration:none" href="https://kodik.info/search?title=${encodeURIComponent(a.t)}">Открыть на Kodik</a></div></div></div>`;
- $('#kdk-go').onclick=()=>{const t=$('#kdk-t').value.trim();if(!t)return;cfg.kdk=t;try{localStorage.setItem('ar_cfg',JSON.stringify(cfg))}catch(e){}initPlayer(a)};
-}
-function renderPlayer(){
- const box=$('#player-box');if(!box)return;destroyPlayer();const {a,sources}=P;if(!sources.length)return;
- const src=sources[P.src];if(P.ep>=src.eps.length)P.ep=0;const ep=src.eps[P.ep];
- const qKeys=Object.keys(ep.links||{}).sort((x,y)=>+y-+x);if(!P.q||!qKeys.includes(P.q))P.q=qKeys[0]||'';
- const stream=ep.links?.[P.q]||'',total=src.eps.length,pct=Math.round(((P.ep+1)/total)*100);
- const qLabel=qKeys.map(q=>`<button data-q="${q}" class="${q===P.q?'on':''}">${q}p${q==='1080'?' HD':''}</button>`).join('');
- const epBtns=src.eps.map((e,i)=>`<button data-ep="${i}" class="${i===P.ep?'on':''}">${e.num}</button>`).join('');
- const dubs=sources.filter(s=>(s.provider+' '+s.dub).toLowerCase().includes(P.filter.toLowerCase()));
- box.innerHTML=`<div class="an-player"><div class="p-top"><div class="p-title">${esc(a.t)}</div><div class="p-badge">▶ ${esc(src.provider)} | HD</div></div><div class="p-sub"><span class="p-pill">Эпизод ${esc(String(ep.num))}</span><span class="p-pill"><i></i>Онлайн</span></div><div class="p-stage" id="p-stage"><video id="vid" playsinline poster="${esc(a.img||'')}"></video><button class="big-play" id="big-play" aria-label="Смотреть">▶</button><div class="p-ctrl"><input class="p-seek" id="p-seek" type="range" min="0" max="100" value="0" aria-label="Перемотка"><div class="p-row"><button class="p-btn" id="p-play" aria-label="Пауза">▶</button><span class="p-time" id="p-time">0:00 / 0:00</span><button class="p-btn" id="p-mute" aria-label="Звук">🔊</button><button class="p-btn" id="p-fs" aria-label="Во весь экран">⛶</button></div></div></div><div class="p-progress-wrap"><div class="p-bar"><i style="width:${pct}%"></i></div><span class="p-count">${P.ep+1}/${total} (${pct}%)</span></div><div class="p-tools"><span class="p-src">🎬 ${esc(src.provider)}</span><div class="p-q">${qLabel}</div></div><div class="ep-grid">${epBtns}</div><div class="dub-head"><span>ОЗВУЧКА ${sources.length}</span></div><input id="dub-q" placeholder="Поиск студии..." value="${esc(P.filter)}" style="width:100%;margin-bottom:8px;padding:9px 12px"><div class="dub-list">${dubs.map(s=>`<button data-dub="${sources.indexOf(s)}" class="${sources.indexOf(s)===P.src?'on':''}">${esc(s.provider)} · ${esc(s.dub)}</button>`).join('')}</div></div>`;
- const vid=$('#vid');if(!vid||!stream)return;
- if(Hls.isSupported()&&/\.m3u8/i.test(stream)){hls=new Hls({maxBufferLength:30});hls.loadSource(stream);hls.attachMedia(vid)}else vid.src=stream;
- const big=$('#big-play'),playBtn=$('#p-play'),seek=$('#p-seek'),time=$('#p-time'),mute=$('#p-mute');
- const setIco=()=>{const s=vid.paused;big.classList.toggle('hide',!s);playBtn.textContent=s?'▶':'❚❚'};
- const toggle=()=>{vid.paused?vid.play().catch(()=>{}):vid.pause()};
- big.onclick=toggle;playBtn.onclick=toggle;vid.onclick=toggle;vid.onplay=setIco;vid.onpause=setIco;
- vid.ontimeupdate=()=>{if(!vid.duration)return;seek.value=(vid.currentTime/vid.duration)*100;const f=s=>{const m=Math.floor(s/60),ss=Math.floor(s%60);return m+':'+(ss<10?'0':'')+ss};time.textContent=f(vid.currentTime)+' / '+f(vid.duration)};
- seek.oninput=()=>{if(vid.duration)vid.currentTime=(seek.value/100)*vid.duration};
- mute.onclick=()=>{vid.muted=!vid.muted;mute.textContent=vid.muted?'🔇':'🔊'};
- $('#p-fs').onclick=()=>{if(vid.webkitEnterFullscreen)vid.webkitEnterFullscreen();else if($('#p-stage').requestFullscreen)$('#p-stage').requestFullscreen()};
- box.querySelectorAll('[data-ep]').forEach(b=>b.onclick=()=>{P.ep=+b.dataset.ep;renderPlayer()});
- box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{P.q=b.dataset.q;renderPlayer()});
- box.querySelectorAll('[data-dub]').forEach(b=>b.onclick=()=>{P.src=+b.dataset.dub;P.ep=0;P.q='';renderPlayer()});
- const dq=$('#dub-q');dq.oninput=()=>{P.filter=dq.value;renderPlayer();const el=$('#dub-q');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}};
-}
-
-/* === SUPABASE === */
 const SB='https://crfhzaxzjevcfhixmavl.supabase.co',KEY='sb_publishable_NIwOZrzZUgtHUiC6TKTWBQ_c9dhUGtr';
 let sess=null,ME=null,busy;try{sess=JSON.parse(localStorage.getItem('ar_sess'))}catch(e){}
 const keep=s=>{sess=s?{access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Date.now()/1000+s.expires_in,id:s.user.id}:null;try{localStorage.setItem('ar_sess',JSON.stringify(sess))}catch(e){}};
@@ -239,50 +206,107 @@ async function call(path,{method='GET',body,token,prefer}={}){
  if(!r.ok){const e=Error(j?.msg||j?.message||j?.error_description||'Ошибка '+r.status);e.status=r.status;e.code=j?.error_code;throw e}
  return j;
 }
-async function token(){if(!sess)return;if(sess.expires_at-60<Date.now()/1000){busy||=call('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:sess.refresh_token}}).then(keep).catch(e=>{if(e.status<500){keep(null);ME=null}throw e}).finally(()=>busy=null);await busy}return sess?.access_token}
+async function token(){
+ if(!sess)return;
+ if(sess.expires_at-60<Date.now()/1000){
+  busy||=call('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:sess.refresh_token}}).then(keep).catch(e=>{if(e.status<500){keep(null);ME=null}throw e}).finally(()=>busy=null);
+  await busy;
+ }
+ return sess?.access_token;
+}
 const db=async(path,o={})=>call('/rest/v1/'+path,{...o,token:await token()});
-async function loadMe(){if(!sess){ME=null;return}await token();const id=sess.id;const [p,l]=await Promise.all([db('profiles?id=eq.'+id),db('lists?user_id=eq.'+id)]);if(!p[0])throw Error('Профиль не найден.');ME={id,nick:p[0].nick,p:p[0].avatar,l:Object.fromEntries(l.map(x=>[x.anime_id,{st:x.status,a:x.anime}]))}}
-let ready=loadMe().catch(()=>{});const user=()=>ME;
-const ST=['Смотрю','В планах','Просмотрено','Брошено'];let tab=ST[0];
+async function loadMe(){
+ if(!sess){ME=null;return}
+ await token();const id=sess.id;
+ const [p,l]=await Promise.all([db('profiles?id=eq.'+id),db('lists?user_id=eq.'+id)]);
+ if(!p[0])throw Error('Профиль не найден. Проверьте, что SQL-код выполнен.');
+ ME={id,nick:p[0].nick,p:p[0].avatar,l:Object.fromEntries(l.map(x=>[x.anime_id,{st:x.status,a:x.anime}]))};
+}
+let ready=loadMe().catch(()=>{});
+const user=()=>ME;
+const ST=['Смотрю','В планах','Просмотрено','Брошено'];
+let tab=ST[0];
 const ava=u=>u?.p?.startsWith('data:image/')?`<img class="ava" src="${esc(u.p)}" alt="">`:`<span class="ava">${esc((u?.nick||'?')[0].toUpperCase())}</span>`;
-const ru=e=>({invalid_credentials:'Неверная почта или пароль.',email_not_confirmed:'Почта не подтверждена.',user_already_exists:'Эта почта уже зарегистрирована.',weak_password:'Пароль слишком простой, минимум 6 символов.'}[e.code]||('Ошибка: '+e.message));
+const ru=e=>({invalid_credentials:'Неверная почта или пароль.',email_not_confirmed:'Почта не подтверждена. Откройте письмо от Supabase.',user_already_exists:'Эта почта уже зарегистрирована.',weak_password:'Пароль слишком простой, нужно минимум 6 символов.',over_email_send_rate_limit:'Лимит писем исчерпан. Отключите подтверждение почты в Supabase или подождите.'}[e.code]||(/Database error/.test(e.message)?'Такой ник уже занят или не выполнен SQL-код.':'Не получилось: '+e.message));
 
+const DEF={acc:'#7c4dff',bg:'aurora',glass:'on',fx:'on',cols:'3',shape:'soft'};
+let cfg={...DEF};try{cfg={...DEF,...JSON.parse(localStorage.getItem('ar_cfg'))}}catch(e){}
+function paint(){const r=document.documentElement;r.style.setProperty('--acc',cfg.acc);for(const k of ['bg','glass','fx','cols','shape'])r.dataset[k]=cfg[k]}
+const OPT=[['Цвет','acc',['#7c4dff','#e0407b','#1f7ae0','#0f9d76','#d9621e','#c83232']],['Фон','bg',{aurora:'Сияние',night:'Ночь',black:'Чёрный'}],['Стекло','glass',{on:'Включено',off:'Выключено'}],['Анимации и снег','fx',{on:'Включены',off:'Выключены'}],['Постеров в ряд на телефоне','cols',{2:'Два',3:'Три'}],['Углы постеров','shape',{square:'Острые',soft:'Мягкие',round:'Круглые'}]];
+function settings(){
+ let box=$('#set');if(!box){box=document.createElement('section');box.id='set';box.className='set';app.append(box)}
+ box.innerHTML='<h3>Оформление</h3>'+OPT.map(([n,k,v])=>`<p>${n}</p><div class="row">${k=='acc'?v.map(c=>`<button class="sw${cfg.acc==c?' on':''}" style="background:${c}" data-k="acc" data-v="${c}" aria-label="Цвет ${c}"></button>`).join(''):Object.entries(v).map(([x,l])=>`<button class="${cfg[k]==x?'on':''}" data-k="${k}" data-v="${x}">${l}</button>`).join('')}</div>`).join('')+'<p></p><div class="row"><button data-k="reset">Сбросить</button></div>';
+ box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{b.dataset.k=='reset'?cfg={...DEF}:cfg[b.dataset.k]=b.dataset.v;try{localStorage.setItem('ar_cfg',JSON.stringify(cfg))}catch(e){}paint();settings()});
+}
+paint();
 async function profile(){
- stop();const mine=++req;app.innerHTML='<p class="dim">Загрузка…</p>';await ready;
+ stop();const mine=++req;
+ app.innerHTML='<p class="dim">Загрузка…</p>';
+ await ready;
  if(sess&&!ME)try{await loadMe()}catch(e){if(mine!=req)return;if(sess){app.innerHTML=`<p>${esc(ru(e))}</p><div class="bar"><button id="again">Повторить</button><button id="out">Выйти</button></div>`;$('#again').onclick=profile;$('#out').onclick=()=>{keep(null);profile()};return}}
- if(mine!=req)return;const u=user();
+ if(mine!=req)return;
+ const u=user();
  if(!u){
-  app.innerHTML=`<form id="f"><h2>Аккаунт</h2><input name="mail" type="email" placeholder="Почта" required><input name="pw" type="password" placeholder="Пароль" required minlength="6"><input name="nick" placeholder="Ник (для регистрации)" maxlength="20"><button class="main" name="in">Войти</button><button name="reg">Создать аккаунт</button><p id="err" role="alert"></p></form>`;
-  $('#f').onsubmit=async e=>{e.preventDefault();const f=e.target.elements,reg=e.submitter?.name=='reg',nick=f.nick.value.trim(),out=$('#err'),body={email:f.mail.value.trim(),password:f.pw.value};if(reg&&!nick)return out.textContent='Придумайте ник.';if(reg)body.data={nick};out.textContent='Подождите…';try{const r=await call(reg?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',body});if(!r.access_token)return out.textContent='Подтвердите почту и войдите.';keep(r);await loadMe();profile()}catch(x){out.textContent=ru(x)}};return;
+  app.innerHTML=`<form id="f"><h2>Аккаунт</h2><input name="mail" type="email" placeholder="Почта" required autocomplete="email" aria-label="Почта"><input name="pw" type="password" placeholder="Пароль" required minlength="6" autocomplete="current-password" aria-label="Пароль"><input name="nick" placeholder="Ник (только для регистрации)" maxlength="20" aria-label="Ник"><button class="main" name="in">Войти</button><button name="reg">Создать аккаунт</button><p id="err" role="alert"></p></form>`;
+  $('#f').onsubmit=async e=>{e.preventDefault();const f=e.target.elements,reg=e.submitter?.name=='reg',nick=f.nick.value.trim(),out=$('#err'),body={email:f.mail.value.trim(),password:f.pw.value};
+   if(reg&&!nick)return out.textContent='Придумайте ник.';
+   if(reg)body.data={nick};
+   out.textContent='Подождите…';
+   try{const r=await call(reg?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',body});
+    if(!r.access_token)return out.textContent='Откройте письмо на почте, подтвердите адрес и войдите.';
+    keep(r);await loadMe();profile()}catch(x){out.textContent=ru(x)}};
+  settings();return;
  }
  const items=Object.values(u.l),l=items.filter(x=>x.st==tab).map(x=>x.a);
- app.innerHTML=`<div class="prof">${ava(u)}<div><h2>${esc(u.nick)}</h2><label class="pick">Сменить фото<input id="ph" type="file" accept="image/*" hidden></label></div><button id="out">Выйти</button></div><div class="chips">${ST.map(t=>`<button data-t="${t}" class="${t==tab?'on':''}">${t} ${items.filter(x=>x.st==t).length}</button>`).join('')}</div>${l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="dim">Список пуст.</p>'}`;
+ app.innerHTML=`<div class="prof">${ava(u)}<div><h2>${esc(u.nick)}</h2><label class="pick">Сменить фото<input id="ph" type="file" accept="image/*" hidden></label></div><button id="out">Выйти</button></div><div class="chips">${ST.map(t=>`<button data-t="${t}" class="${t==tab?'on':''}">${t} ${items.filter(x=>x.st==t).length}</button>`).join('')}</div>${l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="dim">Список пуст. Откройте аниме и выберите статус.</p>'}`;
  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;profile()});
  $('#out').onclick=async()=>{try{await call('/auth/v1/logout?scope=local',{method:'POST',token:await token()})}catch(e){}keep(null);ME=null;profile()};
- $('#ph').onchange=e=>{const file=e.target.files[0];if(!file)return;const im=new Image(),url=URL.createObjectURL(file);im.onload=async()=>{const c=document.createElement('canvas'),m=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);URL.revokeObjectURL(url);const p=c.toDataURL('image/jpeg',.8);try{await db('profiles?id=eq.'+u.id,{method:'PATCH',body:{avatar:p}});u.p=p;profile()}catch(x){alert(ru(x))}};im.src=url};
+ $('#ph').onchange=e=>{const file=e.target.files[0];if(!file)return;const im=new Image(),url=URL.createObjectURL(file);
+  im.onload=async()=>{const c=document.createElement('canvas'),m=Math.min(im.width,im.height);c.width=c.height=160;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,160,160);URL.revokeObjectURL(url);const p=c.toDataURL('image/jpeg',.8);
+   try{await db('profiles?id=eq.'+u.id,{method:'PATCH',body:{avatar:p}});u.p=p;profile()}catch(x){alert(ru(x))}};
+  im.onerror=()=>alert('Это фото не открылось. Выберите JPG или PNG.');im.src=url};
+ settings();
 }
 async function social(a){
- const box=$('#soc');if(!box)return;await ready;let list=[],fail='';
+ const box=$('#soc');if(!box)return;
+ await ready;
+ let list=[],fail='';
  try{list=await db(`comments?anime_id=eq.${encodeURIComponent(a.id)}&select=*,profiles(nick,avatar)&order=created_at.desc&limit=100`)}catch(e){fail=ru(e)}
- if(!box.isConnected)return;const u=user(),cur=u?.l[a.id]?.st;
- box.innerHTML=`<div class="chips">${ST.map(t=>`<button data-st="${t}" class="${t==cur?'on':''}">${t}</button>`).join('')}</div><h3>Комментарии (${list.length})</h3>${fail?`<p>${esc(fail)}</p>`:''}${u?`<form id="cf"><textarea name="t" required maxlength="500" rows="3" placeholder="Напишите комментарий"></textarea><button class="main">Отправить</button></form>`:'<p><button class="main" id="go">Войти, чтобы писать и вести списки</button></p>'}${list.map(c=>`<div class="com">${ava({nick:c.profiles?.nick,p:c.profiles?.avatar})}<div><b>${esc(c.profiles?.nick||'?')}</b> <small class="dim">${new Date(c.created_at).toLocaleDateString('ru')}</small><p>${esc(c.body)}</p>${c.user_id==u?.id?`<button data-del="${c.id}">Удалить</button>`:''}</div></div>`).join('')}`;
+ if(!box.isConnected)return;
+ const u=user(),cur=u?.l[a.id]?.st;
+ box.innerHTML=`<div class="chips">${ST.map(t=>`<button data-st="${t}" class="${t==cur?'on':''}">${t}</button>`).join('')}</div><h3>Комментарии (${list.length})</h3>${fail?`<p>${esc(fail)}</p>`:''}${u?`<form id="cf"><textarea name="t" required maxlength="500" rows="3" placeholder="Напишите комментарий" aria-label="Комментарий"></textarea><button class="main">Отправить</button></form>`:'<p><button class="main" id="go">Войти, чтобы писать и вести списки</button></p>'}${list.map(c=>`<div class="com">${ava({nick:c.profiles?.nick,p:c.profiles?.avatar})}<div><b>${esc(c.profiles?.nick||'?')}</b> <small class="dim">${new Date(c.created_at).toLocaleDateString('ru')}</small><p>${esc(c.body)}</p>${c.user_id==u?.id?`<button data-del="${c.id}">Удалить</button>`:''}</div></div>`).join('')}`;
  const act=async fn=>{try{await fn();social(a)}catch(e){alert(ru(e))}};
- box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{if(!u)return profile();const t=b.dataset.st;act(async()=>{if(cur==t){await db(`lists?user_id=eq.${u.id}&anime_id=eq.${encodeURIComponent(a.id)}`,{method:'DELETE'});delete u.l[a.id]}else{const m={id:a.id,t:a.t,img:a.img,s:a.s,ref:a.ref,d:a.d,link:a.link};await db('lists',{method:'POST',prefer:'resolution=merge-duplicates',body:{user_id:u.id,anime_id:a.id,status:t,anime:m}});u.l[a.id]={st:t,a:m}}})});
+ box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{if(!u)return profile();const t=b.dataset.st;act(async()=>{
+  if(cur==t){await db(`lists?user_id=eq.${u.id}&anime_id=eq.${encodeURIComponent(a.id)}`,{method:'DELETE'});delete u.l[a.id]}
+  else{const m={id:a.id,t:a.t,img:a.img,s:a.s,ref:a.ref,d:a.d,link:a.link};await db('lists',{method:'POST',prefer:'resolution=merge-duplicates',body:{user_id:u.id,anime_id:a.id,status:t,anime:m}});u.l[a.id]={st:t,a:m}}})});
  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>act(()=>db('comments?id=eq.'+b.dataset.del,{method:'DELETE'})));
  if($('#go'))$('#go').onclick=profile;
  if($('#cf'))$('#cf').onsubmit=e=>{e.preventDefault();const t=e.target.elements.t.value.trim();if(t)act(()=>db('comments',{method:'POST',body:{anime_id:a.id,body:t}}))};
 }
+
 const go=()=>{$('#q').value='';home();scrollTo(0,0)};
 $('#home').onclick=go;$('#logo').onclick=go;$('#me').onclick=profile;$('#add').onclick=profile;
 $('#lists').onclick=()=>{profile();$('#list, main .chips')?.scrollIntoView({block:'center'})};
 $('#fnd').onclick=()=>{scrollTo(0,0);$('#q').focus()};
-app.onclick=e=>{const sd=e.target.closest('[data-s]');if(sd)return slide(+sd.dataset.s);const o=e.target.closest('[data-open]');if(o){const id=o.dataset.open,x=cat.find(a=>a.id==id)||user()?.l[id]?.a;if(x)info(x)}};
+app.onclick=e=>{
+ const sd=e.target.closest('[data-s]');if(sd)return slide(+sd.dataset.s);
+ const o=e.target.closest('[data-open]');
+ if(o){const id=o.dataset.open,x=cat.find(a=>a.id==id)||user()?.l[id]?.a;if(x)info(x)}
+};
 $('#q').oninput=()=>{clearTimeout(wait);wait=setTimeout(home,500)};
 home();
+
+const fx=$('#fx'),c2=fx.getContext('2d'),dots=Array.from({length:45},()=>[Math.random(),Math.random(),Math.random()*2+.5]);
+const fit=()=>{fx.width=innerWidth;fx.height=innerHeight};addEventListener('resize',fit);fit();
+(function snow(n){c2.clearRect(0,0,fx.width,fx.height);c2.fillStyle='#d9ccff';
+ for(const [x,y,r] of dots){c2.globalAlpha=.25+.25*Math.sin(n/600+x*9);c2.beginPath();c2.arc((x*fx.width+Math.sin(n/2000+y*7)*30),(y*fx.height+n*r/90)%fx.height,r,0,7);c2.fill()}
+ requestAnimationFrame(snow)})(0);
 let tx=0;
 app.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 app.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(e.target.closest('.banner')&&Math.abs(d)>50)slide((si+(d<0?1:Math.min(cat.length,5)-1))%Math.min(cat.length,5))});
-function mark(id){const b=[...document.querySelectorAll('nav button')],i=b.findIndex(x=>x.id==id),d=$('#ind');b.forEach((x,k)=>x.classList.toggle('on',k==i));d.style.transform=`translateX(${i*100}%)`;d.classList.remove('go');void d.offsetWidth;d.classList.add('go')}
+
+function mark(id){const b=[...document.querySelectorAll('nav button')],i=b.findIndex(x=>x.id==id),d=$('#ind');
+ b.forEach((x,k)=>x.classList.toggle('on',k==i));d.style.transform=`translateX(${i*100}%)`;d.classList.remove('go');void d.offsetWidth;d.classList.add('go')}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)mark(b.id)});
 $('#logo').addEventListener('click',()=>mark('home'));$('#add').addEventListener('click',()=>mark('me'));$('#q').addEventListener('focus',()=>mark('fnd'));
 mark('home');
