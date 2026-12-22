@@ -45,6 +45,8 @@ a{color:var(--sun)}.dim{color:var(--dim)}
 form{display:grid;gap:12px;max-width:420px;margin:12px auto;padding:20px;background:var(--card);border-radius:16px}
 form input,form textarea{width:100%;background:var(--bg)}#cf{max-width:none;margin:0 0 8px;padding:0;background:none}#cf textarea{background:var(--card)}
 .ava{width:42px;height:42px;border-radius:50%;object-fit:cover;background:var(--acc);display:grid;place-items:center;font-weight:600;flex:none}
+.ava-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:700;line-height:1.4;white-space:nowrap;background:color-mix(in srgb,var(--c) 22%,transparent);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);color:var(--c)}
 .prof{display:flex;gap:14px;align-items:center}.prof>div{flex:1;min-width:0}.prof .ava{width:80px;height:80px;font-size:30px}.pick{color:var(--sun);cursor:pointer}
 .com{display:flex;gap:10px;margin:14px 0;padding:12px;background:var(--card);border-radius:14px}.com>div{min-width:0;overflow-wrap:anywhere}.com button{font-size:12px;padding:4px 10px;margin-top:6px}
 .screen{position:relative;background:#000;border-radius:12px;overflow:hidden;margin:12px 0;aspect-ratio:16/9;box-shadow:0 20px 50px -15px #000}
@@ -220,13 +222,15 @@ async function loadMe(){
  await token();const id=sess.id;
  const [p,l]=await Promise.all([db('profiles?id=eq.'+id),db('lists?user_id=eq.'+id)]);
  if(!p[0])throw Error('Профиль не найден. Проверьте, что SQL-код выполнен.');
- ME={id,nick:p[0].nick,p:p[0].avatar,l:Object.fromEntries(l.map(x=>[x.anime_id,{st:x.status,a:x.anime}]))};
+ ME={id,nick:p[0].nick,p:p[0].avatar,role:p[0].role||'user',l:Object.fromEntries(l.map(x=>[x.anime_id,{st:x.status,a:x.anime}]))};
 }
 let ready=loadMe().catch(()=>{});
 const user=()=>ME;
 const ST=['Смотрю','В планах','Просмотрено','Брошено'];
 let tab=ST[0];
 const ava=u=>u?.p?.startsWith('data:image/')?`<img class="ava" src="${esc(u.p)}" alt="">`:`<span class="ava">${esc((u?.nick||'?')[0].toUpperCase())}</span>`;
+const ROLE={owner:['Владелец','#ffd25e'],admin:['Админ','#ff5d9e'],tester:['Тестер','#7c4dff'],user:null};
+const badge=r=>{const x=ROLE[r];return x?`<span class="badge" style="--c:${x[1]}">${x[0]}</span>`:''};
 const ru=e=>({invalid_credentials:'Неверная почта или пароль.',email_not_confirmed:'Почта не подтверждена. Откройте письмо от Supabase.',user_already_exists:'Эта почта уже зарегистрирована.',weak_password:'Пароль слишком простой, нужно минимум 6 символов.',over_email_send_rate_limit:'Лимит писем исчерпан. Отключите подтверждение почты в Supabase или подождите.'}[e.code]||(/Database error/.test(e.message)?'Такой ник уже занят или не выполнен SQL-код.':'Не получилось: '+e.message));
 
 const DEF={acc:'#7c4dff',bg:'aurora',glass:'on',fx:'on',cols:'3',shape:'soft'};
@@ -258,7 +262,7 @@ async function profile(){
   settings();return;
  }
  const items=Object.values(u.l),l=items.filter(x=>x.st==tab).map(x=>x.a);
- app.innerHTML=`<div class="prof">${ava(u)}<div><h2>${esc(u.nick)}</h2><label class="pick">Сменить фото<input id="ph" type="file" accept="image/*" hidden></label></div><button id="out">Выйти</button></div><div class="chips">${ST.map(t=>`<button data-t="${t}" class="${t==tab?'on':''}">${t} ${items.filter(x=>x.st==t).length}</button>`).join('')}</div>${l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="dim">Список пуст. Откройте аниме и выберите статус.</p>'}`;
+ app.innerHTML=`<div class="prof"><span class="ava-wrap">${ava(u)}${badge(u.role)}</span><div><h2>${esc(u.nick)}</h2><label class="pick">Сменить фото<input id="ph" type="file" accept="image/*" hidden></label></div><button id="out">Выйти</button></div><div class="chips">${ST.map(t=>`<button data-t="${t}" class="${t==tab?'on':''}">${t} ${items.filter(x=>x.st==t).length}</button>`).join('')}</div>${l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="dim">Список пуст. Откройте аниме и выберите статус.</p>'}`;
  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;profile()});
  $('#out').onclick=async()=>{try{await call('/auth/v1/logout?scope=local',{method:'POST',token:await token()})}catch(e){}keep(null);ME=null;profile()};
  $('#ph').onchange=e=>{const file=e.target.files[0];if(!file)return;const im=new Image(),url=URL.createObjectURL(file);
@@ -271,10 +275,10 @@ async function social(a){
  const box=$('#soc');if(!box)return;
  await ready;
  let list=[],fail='';
- try{list=await db(`comments?anime_id=eq.${encodeURIComponent(a.id)}&select=*,profiles(nick,avatar)&order=created_at.desc&limit=100`)}catch(e){fail=ru(e)}
+ try{list=await db(`comments?anime_id=eq.${encodeURIComponent(a.id)}&select=*,profiles(nick,avatar,role)&order=created_at.desc&limit=100`)}catch(e){fail=ru(e)}
  if(!box.isConnected)return;
  const u=user(),cur=u?.l[a.id]?.st;
- box.innerHTML=`<div class="chips">${ST.map(t=>`<button data-st="${t}" class="${t==cur?'on':''}">${t}</button>`).join('')}</div><h3>Комментарии (${list.length})</h3>${fail?`<p>${esc(fail)}</p>`:''}${u?`<form id="cf"><textarea name="t" required maxlength="500" rows="3" placeholder="Напишите комментарий" aria-label="Комментарий"></textarea><button class="main">Отправить</button></form>`:'<p><button class="main" id="go">Войти, чтобы писать и вести списки</button></p>'}${list.map(c=>`<div class="com">${ava({nick:c.profiles?.nick,p:c.profiles?.avatar})}<div><b>${esc(c.profiles?.nick||'?')}</b> <small class="dim">${new Date(c.created_at).toLocaleDateString('ru')}</small><p>${esc(c.body)}</p>${c.user_id==u?.id?`<button data-del="${c.id}">Удалить</button>`:''}</div></div>`).join('')}`;
+ box.innerHTML=`<div class="chips">${ST.map(t=>`<button data-st="${t}" class="${t==cur?'on':''}">${t}</button>`).join('')}</div><h3>Комментарии (${list.length})</h3>${fail?`<p>${esc(fail)}</p>`:''}${u?`<form id="cf"><textarea name="t" required maxlength="500" rows="3" placeholder="Напишите комментарий" aria-label="Комментарий"></textarea><button class="main">Отправить</button></form>`:'<p><button class="main" id="go">Войти, чтобы писать и вести списки</button></p>'}${list.map(c=>`<div class="com"><span class="ava-wrap">${ava({nick:c.profiles?.nick,p:c.profiles?.avatar})}${badge(c.profiles?.role)}</span><div><b>${esc(c.profiles?.nick||'?')}</b> <small class="dim">${new Date(c.created_at).toLocaleDateString('ru')}</small><p>${esc(c.body)}</p>${c.user_id==u?.id?`<button data-del="${c.id}">Удалить</button>`:''}</div></div>`).join('')}`;
  const act=async fn=>{try{await fn();social(a)}catch(e){alert(ru(e))}};
  box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{if(!u)return profile();const t=b.dataset.st;act(async()=>{
   if(cur==t){await db(`lists?user_id=eq.${u.id}&anime_id=eq.${encodeURIComponent(a.id)}`,{method:'DELETE'});delete u.l[a.id]}
