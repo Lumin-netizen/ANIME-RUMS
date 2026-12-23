@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANIME RUMS</title>
+<meta name="description" content="ANIME RUMS — смотреть аниме онлайн бесплатно без рекламы и всплывающих окон. Каталог, списки и плеер Kodik.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ANIME RUMS">
+<meta property="og:title" content="ANIME RUMS — смотреть аниме онлайн">
+<meta property="og:description" content="Каталог аниме, списки, комментарии и онлайн-просмотр без рекламы.">
+<meta property="og:url" content="https://animerums.online/">
+<meta property="og:image" content="https://animerums.online/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ANIME RUMS">
+<meta name="twitter:description" content="Смотреть аниме онлайн без рекламы">
+<meta name="twitter:image" content="https://animerums.online/logo.png">
+<link rel="icon" href="logo.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:ital,wght@0,500;0,700;0,800;0,900;1,800;1,900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#07050d;--card:#13101f;--line:#2c2247;--ink:#fff;--dim:#a79ec4;--acc:#8b5cf6;--acc2:#b18cff;--sun:#ffd25e;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Onest,system-ui,sans-serif;padding-bottom:calc(120px + env(safe-area-inset-bottom));overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.2;overflow-wrap:anywhere}
+h3{font-size:16px;margin:22px 0 10px}
+header{position:sticky;top:0;z-index:5;padding:calc(10px + env(safe-area-inset-top)) max(14px,calc((100% - 1068px)/2)) 10px;background:#07050de6;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}
+.top-row{display:flex;align-items:center;gap:10px;max-width:1100px;margin:auto}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;cursor:pointer;min-width:0}
+.brand-badge{width:48px;height:48px;border-radius:14px;flex:none;position:relative;background:radial-gradient(circle at 30% 25%,#3b1d75,#0d0719 75%);border:1.5px solid #9b6dff;box-shadow:0 0 18px #7c4dff88,inset 0 0 12px #b18cff44;overflow:hidden;display:grid;place-items:center}
+.brand-badge img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-text{min-width:0}
+.brand-title{font-family:Unbounded,sans-serif;font-weight:900;font-style:italic;font-size:clamp(18px,5.2vw,25px);letter-spacing:-.5px;line-height:1;background:linear-gradient(180deg,#fff 15%,#bda1ff 70%,#8b5cf6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;text-shadow:0 0 22px #8b5cf666}
+.brand-sub{font-size:10.5px;color:#a98bff;letter-spacing:.5px;margin-top:3px;display:flex;align-items:center;gap:6px;white-space:nowrap;opacity:.9}
+.brand-sub:before,.brand-sub:after{content:"";height:1px;flex:1;min-width:10px;background:linear-gradient(90deg,transparent,#8b5cf6,transparent)}
+.online-badge{font-size:12px;font-weight:700;color:#c4a8ff;background:#7c4dff22;border:1px solid #7c4dff55;border-radius:999px;padding:4px 10px;white-space:nowrap;box-shadow:0 0 12px #7c4dff33}
+#add{width:46px;height:46px;padding:0;border-radius:50%;font-size:22px;flex:none;background:radial-gradient(circle at 35% 30%,#3c2a68,#161026);border:1.5px solid #7c4dff88;box-shadow:0 0 14px #7c4dff44}
+.search-wrap{position:relative;max-width:1100px;margin:10px auto 0}
+.search-wrap svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;stroke:#b9a1ff;opacity:.85;pointer-events:none}
+#q{width:100%;padding:13px 16px 13px 46px;border-radius:16px;background:#161126cc;border:1.5px solid #7c4dff66;box-shadow:inset 0 1px 0 #ffffff14,0 8px 24px #0009;color:#fff;font-size:15px;outline:none}
+#q::placeholder{color:#8f85ad}
+#q:focus{border-color:#a98bff;box-shadow:0 0 0 3px #7c4dff44,0 8px 24px #0009}
+main{max-width:1100px;margin:auto;padding:16px}
+input,button,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 16px;max-width:100%}
+button{cursor:pointer;font-weight:600;transition:transform .15s,background-color .2s,border-color .2s}button:active{transform:scale(.96)}
+button.main,.chips .on{background:linear-gradient(135deg,#6d28d9,#8b5cf6 55%,#a855f7);border-color:#a78bfa;color:#fff;box-shadow:0 0 18px #7c4dff66,inset 0 1px 0 #ffffff55}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+a{color:var(--sun)}.dim{color:var(--dim)}
+
+.banner{position:relative;overflow:hidden;display:flex;align-items:flex-end;min-height:min(66svh,580px);margin:-16px calc(50% - 50vw) 0;padding:20px max(16px,calc((100vw - 1068px)/2));animation:fade .6s}
+.banner .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;animation:zoom 7s ease-out forwards}
+.banner:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 18%,#07050dd9 64%,var(--bg))}
+.banner>div{position:relative;z-index:1;width:100%;min-width:0}
+.banner h2{font-size:clamp(22px,5.5vw,40px);margin:10px 0 6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;gap:8px;flex-wrap:wrap}.tags span{background:#1d1535cc;border:1px solid #7c4dff55;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:600;color:#d7c7ff}
+.desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:#d5d0e6;max-width:640px}
+.act{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin-top:14px}.act button{padding:13px 8px;border-radius:14px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+.dots button{width:10px;height:10px;padding:0;border:0;border-radius:9px;background:#3c3554;transition:width .3s}.dots button.on{width:32px;background:var(--acc2);box-shadow:0 0 10px var(--acc)}
+#st{font-size:13px;color:var(--dim);margin:4px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.item{display:block;align-self:start;min-width:0;background:none;border:0;border-radius:16px;padding:0;text-align:left;animation:rise .5s both;animation-delay:calc(var(--i,0)*45ms)}
+.poster{display:grid;place-items:center;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:16px;background:var(--card);font-size:40px;border:1px solid #7c4dff40;box-shadow:0 10px 26px -10px #000}
+.item b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;line-height:1.35;height:2.7em;margin-top:8px}
+.item small{display:block;font-size:12px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grid:empty{min-height:240px;border-radius:16px;background:var(--card);animation:fade 1s infinite alternate}
+.bar{display:flex;justify-content:center;gap:10px;margin:16px 0;flex-wrap:wrap}
+.info{display:grid;gap:16px;justify-items:center;margin-bottom:18px;animation:rise .5s both}.info img{width:190px;border-radius:16px;border:1px solid #7c4dff40}.info>div{width:100%}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.chips button{padding:12px 8px;font-size:13.5px;border-radius:14px}
+form{display:grid;gap:12px;max-width:420px;margin:12px auto;padding:20px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+form input,form textarea{width:100%;background:var(--bg)}#cf{max-width:none;margin:0 0 8px;padding:0;background:none;border:0}#cf textarea{background:var(--card)}
+
+.prof-card{display:flex;align-items:center;gap:14px;margin:6px 0 16px;padding:14px;border-radius:20px;background:linear-gradient(135deg,#19132ecc,#0e0a1ae6);border:1px solid #7c4dff40;box-shadow:0 14px 34px -14px #000,inset 0 1px 0 #ffffff14}
+.prof-ava-wrap{position:relative;flex:none}
+.prof-ava-wrap .ava{width:84px;height:84px;font-size:30px;border-radius:50%;border:2.5px solid #a98bff;box-shadow:0 0 0 3px #7c4dff44,0 0 26px #8b5cf6aa}
+.prof-info{flex:1;min-width:0}
+.prof-name{font-family:Unbounded,sans-serif;font-weight:800;font-size:clamp(20px,5.4vw,26px);line-height:1.1;color:#fff;overflow-wrap:anywhere}
+.role-line{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 10px;border-radius:999px;font-size:13px;font-weight:700;color:#c4a8ff;background:#7c4dff22;border:1px solid #7c4dff55}
+.role-line svg{width:15px;height:15px;fill:#b18cff;flex:none}
+.role-line.tester{color:#a8d4ff;background:#1f7ae022;border-color:#1f7ae055}.role-line.tester svg{fill:#7ab8ff}
+.role-line.admin{color:#ff9ec4;background:#e0407b22;border-color:#e0407b55}.role-line.admin svg{fill:#ff7ca8}
+.pick{display:inline-flex;align-items:center;gap:6px;margin-top:8px;color:#b18cff;cursor:pointer;font-size:13.5px;font-weight:600}
+.pick svg{width:14px;height:14px;stroke:#b18cff;fill:none;stroke-width:2}
+#out{flex:none;align-self:center;padding:12px 18px;border-radius:14px;background:#ffffff0d;border:1.5px solid #8b5cf666;color:#fff;font-weight:600;box-shadow:inset 0 1px 0 #ffffff22}
+#out:hover{border-color:#b18cff;background:#7c4dff22}
+
+.xp-mini{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;max-width:100%}
+.xp-badge{background:linear-gradient(135deg,#6d28d9,#a855f7);padding:3px 10px;border-radius:999px;font-weight:800;color:#fff;font-size:11.5px;white-space:nowrap;box-shadow:0 0 12px #7c4dff66}
+.xp-bar{flex:1;height:7px;border-radius:999px;background:#1a1225;overflow:hidden;min-width:60px;border:1px solid #ffffff0f}
+.xp-fill{height:100%;background:linear-gradient(90deg,#8b5cf6,#ffd25e);border-radius:999px;transition:width .5s ease}
+
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 18px}
+.stat-btn{display:flex;align-items:center;gap:10px;width:100%;padding:14px 14px;border-radius:16px;background:#130e22cc;border:1.5px solid #3c2d66;color:#e8e1ff;font-weight:700;font-size:14.5px;text-align:left;box-shadow:inset 0 1px 0 #ffffff0f;transition:all .2s}
+.stat-btn svg{width:19px;height:19px;flex:none;stroke:#b9a1ff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.stat-btn .cnt{opacity:.85;font-weight:600}
+.stat-btn.on{background:linear-gradient(135deg,#6d28d9,#8b5cf6 60%,#9d5cff);border-color:#c4b5fd;color:#fff;box-shadow:0 0 24px #7c4dff77,inset 0 1px 0 #ffffff66}
+.stat-btn.on svg{stroke:#fff;fill:#fff}
+.stat-btn.on.play svg{fill:#fff;stroke:none}
+
+.ava{width:42px;height:42px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,#6d28d9,#9d5cff);display:grid;place-items:center;font-weight:700;flex:none;border:1.5px solid #a98bff77}
+.com{display:flex;gap:10px;margin:12px 0;padding:12px;background:#130e22cc;border:1px solid #7c4dff33;border-radius:16px}.com>div{min-width:0;overflow-wrap:anywhere}
+.com-actions{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.com-actions button{font-size:11.5px;padding:4px 10px;border-radius:9px;background:#ffffff0d;border:1px solid #ffffff1f}
+.replies{margin:-4px 0 14px 24px;padding-left:12px;border-left:2px solid #7c4dff44}
+.replies .com{margin:8px 0;padding:10px;background:#0f0b1acc}
+.replies .com .ava{width:32px;height:32px;font-size:13px}
+.reply-box{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:8px 12px;border-radius:12px;background:#7c4dff22;border:1px solid #7c4dff55;font-size:13px;color:#d7c7ff}
+.reply-box button{padding:3px 9px;font-size:12px;border-radius:8px}
+.support-card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0;padding:14px 16px;border-radius:18px;background:linear-gradient(135deg,#17112acc,#0f0a1de6);border:1px solid #7c4dff40}
+.support-card p{font-size:13.5px;color:var(--dim);margin-top:2px}
+.support-btn{display:inline-flex;align-items:center;gap:8px;padding:11px 16px;border-radius:14px;background:linear-gradient(135deg,#6d28d9,#8b5cf6);border:1px solid #b18cff;color:#fff!important;text-decoration:none;font-weight:700;font-size:14px;box-shadow:0 0 18px #7c4dff55}
+.support-link{color:#b18cff;text-decoration:none;font-weight:600}
+
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;margin:0 -4px;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 14px;border-radius:999px;background:#130e22cc;border:1.5px solid #3c2d66;color:#d7c7ff;font-size:13px;font-weight:600;white-space:nowrap}
+.chip.on{background:linear-gradient(135deg,#6d28d9,#8b5cf6);border-color:#c4b5fd;color:#fff;box-shadow:0 0 16px #7c4dff66}
+.chip.rand{border-color:#ffd25e66;color:#ffd25e}
+.recent-wrap{margin:0 0 16px}
+.recent-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+.recent-head h3{margin:0;font-size:15px}
+.recent{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.recent::-webkit-scrollbar{display:none}
+.recent-item{flex:none;width:92px;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.recent-item img,.recent-item .poster{width:92px;height:130px;object-fit:cover;border-radius:12px;border:1px solid #7c4dff40;font-size:28px}
+.recent-item b{display:block;font-size:11.5px;line-height:1.25;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info-head-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.info-head-row p{margin:0}
+.views-badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#b9a1ff;background:#7c4dff22;border:1px solid #7c4dff44;border-radius:999px;padding:3px 10px}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#1a1330ee;border:1px solid #7c4dff66;color:#fff;padding:10px 16px;border-radius:14px;font-size:13.5px;z-index:30;box-shadow:0 10px 30px #000a;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.toast.xp{background:linear-gradient(135deg,#6d28d9,#a855f7);border-color:#ffd25e;color:#fff;font-weight:800;box-shadow:0 10px 30px #000a,0 0 26px #ffd25e55}
+
+.lb-wrap{margin:0 0 16px}
+.lb-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+.lb-head h3{margin:0;font-size:15px}
+.lb-list{display:grid;gap:6px}
+.lb-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:#130e22cc;border:1px solid #7c4dff33}
+.lb-place{width:26px;text-align:center;font-weight:800;font-size:14px;color:#b9a1ff;flex:none}
+.lb-place.top1{color:#ffd25e;text-shadow:0 0 10px #ffd25e88}
+.lb-place.top2{color:#d8d8e0}
+.lb-place.top3{color:#cd7f32}
+.lb-ava{width:32px;height:32px;font-size:13px}
+.lb-info{flex:1;min-width:0}
+.lb-nick{font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-sub{font-size:11px;color:var(--dim);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lb-xp{font-weight:700;font-size:12.5px;color:#ffd25e;white-space:nowrap}
+
+.com-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#c4a8ff;margin-left:6px;vertical-align:middle}
+.com-badge svg{width:12px;height:12px;fill:#b18cff}
+.screen{position:relative;background:#000;border-radius:16px;overflow:hidden;margin:12px 0;aspect-ratio:16/9;box-shadow:0 20px 50px -15px #000,0 0 0 1px #7c4dff44}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+
+nav{position:fixed;z-index:6;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:520px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);padding:6px;border:1px solid #ffffff2e;border-radius:40px;background:#130f22d9;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:inset 0 1px 1px #ffffff44,0 12px 32px #000a}
+nav button{position:relative;z-index:1;background:none;border:0;border-radius:32px;padding:12px 0;font-size:12.5px;white-space:nowrap;color:#c5bcdc}
+nav button.on{color:#fff}
+#ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:32px;background:linear-gradient(160deg,#ffffff40,#8b5cf699 45%,#6d28d9cc);box-shadow:inset 0 1px 1px #fff9,0 4px 16px #7c4dff;transition:transform .55s cubic-bezier(.34,1.45,.5,1)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;opacity:.45}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:700px){.grid{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:22px 16px}.info{grid-template-columns:210px 1fr;justify-items:start}.info img{width:210px}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes fade{from{opacity:.3}}
+@keyframes zoom{to{transform:scale(1.1)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#fx{display:none}}
+
+body{background:radial-gradient(600px 420px at 85% 0%,color-mix(in srgb,var(--acc) 28%,transparent),transparent),radial-gradient(520px 420px at 5% 65%,#8b1a6b33,transparent),var(--bg);background-attachment:fixed}
+.set{margin-top:24px;padding:16px;border-radius:18px;background:#130e22cc;border:1px solid #7c4dff33}.set h3{margin-top:0}.set p{margin:14px 0 6px;color:var(--dim);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{padding:9px 14px;border-radius:12px}.row button.on{background:var(--acc);border-color:var(--acc)}.row .sw{width:38px;height:38px;padding:0;border-radius:50%}.sw.on{outline:3px solid #fff;outline-offset:2px}
+html[data-bg="black"] body{background:#000}html[data-bg="night"] body{background:linear-gradient(160deg,#0b1a33,#05070f 60%);background-attachment:fixed}
+html[data-glass="off"] :is(header,nav,.prof-card,.com,.stat-btn,.tags span,.support-card){-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-fx="off"] #fx{display:none}html[data-fx="off"] *{animation:none!important}
+html[data-cols="3"] .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+html[data-shape="square"] :is(.poster,.info img,.brand-badge){border-radius:3px}html[data-shape="round"] :is(.poster,.info img){border-radius:24px}
+</style>
+</head>
+<body>
+<header>
+  <div class="top-row">
+    <div class="brand" id="logo" tabindex="0" role="button" aria-label="На главную">
+      <div class="brand-badge">
+        <img src="logo.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <svg style="display:none;width:34px;height:34px" viewBox="0 0 64 64" aria-hidden="true">
+          <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+          <ellipse cx="32" cy="36" rx="26" ry="11" transform="rotate(-28 32 36)" fill="none" stroke="#a78bfa" stroke-width="4"/>
+          <path d="M32 9L52 53H41L32 32L23 53H12Z" fill="url(#lg)"/>
+          <path d="M47 15l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">ANIMERUMS</div>
+        <div class="brand-sub">アニメをもっと近くに</div>
+      </div>
+    </div>
+    <span id="onlineCount" class="online-badge" hidden>0 онлайн</span>
+    <button id="add" aria-label="Профиль">☺</button>
+  </div>
+  <div class="search-wrap">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Поиск по названию" aria-label="Поиск">
+  </div>
+</header>
+<main id="app"></main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<nav><span id="ind" aria-hidden="true"></span><button id="home">Главная</button><button id="fnd">Поиск</button><button id="lists">Мои списки</button><button id="me">Профиль</button></nav>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let timer,view='home';
+const animeCache=new Map();
+let recent=[];try{recent=JSON.parse(localStorage.getItem('ar_recent'))||[]}catch(e){}
+let filterKey='popular';
+let currentAnimeId=null;
+
+const XP_PER_MIN=10;
+const XP_LEVEL_STEP=100;
+const levelOf=xp=>Math.floor(xp/XP_LEVEL_STEP)+1;
+const xpInLevel=xp=>xp%XP_LEVEL_STEP;
+let watchState={timerId:null,seconds:0,earned:0,animeId:null};
+
+function currentXP(){
+  if(typeof ME!=='undefined'&&ME)return +ME.xp||0;
+  return parseInt(localStorage.getItem('ar_guest_xp'))||0;
+}
+function updateXpUI(){
+  const el=document.getElementById('xpDisplay');
+  if(!el)return;
+  const xp=currentXP(),lvl=levelOf(xp),inLvl=xpInLevel(xp),pct=Math.round(inLvl/XP_LEVEL_STEP*100);
+  el.innerHTML=`<span class="xp-badge">Ур. ${lvl}</span><div class="xp-bar"><div class="xp-fill" style="width:${pct}%"></div></div><span class="dim" style="font-size:11px">${inLvl}/${XP_LEVEL_STEP}</span>`;
+}
+function xpToast(msg){
+  let el=document.getElementById('xpToast');
+  if(!el){el=document.createElement('div');el.id='xpToast';el.className='toast xp';el.setAttribute('role','status');document.body.append(el)}
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(xpToast._t);
+  xpToast._t=setTimeout(()=>el.classList.remove('show'),2400);
+}
+async function awardXP(n){
+  if(typeof ME!=='undefined'&&ME&&sess){
+    try{
+      const v=await db('rpc/add_xp',{method:'POST',body:{amount:n}});
+      const before=+ME.xp||0;ME.xp=+v||before+n;
+      const lvlNew=levelOf(ME.xp),lvlPrev=levelOf(before);
+      xpToast(lvlNew>lvlPrev?`🎉 Уровень ${lvlNew}! +${n} XP`:`+${n} XP • Ур. ${lvlNew}`);
+      updateXpUI();
+    }catch(e){}
+  }else{
+    const cur=parseInt(localStorage.getItem('ar_guest_xp'))||0;
+    const next=cur+n;
+    try{localStorage.setItem('ar_guest_xp',String(next))}catch(e){}
+    const lvlNew=levelOf(next),lvlPrev=levelOf(cur);
+    xpToast(lvlNew>lvlPrev?`🎉 Уровень ${lvlNew}! +${n} XP`:`+${n} XP • Ур. ${lvlNew}`);
+  }
+}
+function startWatchTimer(a){
+  stopWatchTimer();
+  watchState={timerId:null,seconds:0,earned:0,animeId:a.id};
+  watchState.timerId=setInterval(()=>{
+    if(document.visibilityState!=='visible')return;
+    watchState.seconds++;
+    if(watchState.seconds%60===0){
+      watchState.earned+=XP_PER_MIN;
+      awardXP(XP_PER_MIN);
+    }
+  },1000);
+}
+function stopWatchTimer(){
+  if(watchState.timerId){clearInterval(watchState.timerId);watchState.timerId=null;}
+  watchState.seconds=0;watchState.earned=0;watchState.animeId=null;
+}
+
+const cacheAnime=a=>{if(a&&a.id)animeCache.set(a.id,a);return a};
+const poster=a=>`<div class="poster" style="background:linear-gradient(160deg,hsl(${a.h},75%,62%),hsl(${a.h+60},60%,24%))">${a.k}</div>`;
+function stop(){cancelAnimationFrame(timer);const v=app.querySelector('video');if(v)v.pause();stopWatchTimer()}
+
+const META_DEF={title:'ANIME RUMS',desc:'Смотреть аниме онлайн без рекламы и всплывающих окон.',img:'https://animerums.online/logo.png',url:'https://animerums.online/'};
+function setMeta({title,desc,img,url}){
+ document.title=title;
+ const set=(sel,attr,val)=>{const el=document.querySelector(sel);if(el)el.setAttribute(attr,val)};
+ set('meta[name="description"]','content',desc);
+ set('meta[property="og:title"]','content',title);
+ set('meta[property="og:description"]','content',desc);
+ set('meta[property="og:image"]','content',img);
+ set('meta[property="og:url"]','content',url);
+ set('meta[name="twitter:title"]','content',title);
+ set('meta[name="twitter:description"]','content',desc);
+ set('meta[name="twitter:image"]','content',img);
+}
+function resetMeta(){setMeta({title:META_DEF.title,desc:META_DEF.desc,img:META_DEF.img,url:META_DEF.url})}
+let toastTimer;
+function toast(msg){
+ let el=$('#toast');
+ if(!el){el=document.createElement('div');el.id='toast';el.className='toast';el.setAttribute('role','status');document.body.append(el)}
+ el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200);
+}
+function setHash(id){
+ currentAnimeId=id||null;
+ if(id){
+  const h='#/anime/'+encodeURIComponent(id);
+  if(location.hash!==h) location.hash=h;
+ } else if(location.hash){
+  history.replaceState(null,'',location.pathname+location.search);
+ }
+}
+
+const SUPPORT_TG='Gull_vrn';
+const SUPPORT_URL='https://t.me/Gull_vrn';
+const supportCard=()=>`<div class="support-card"><div><b>Поддержка проекта</b><p>Нашли баг, не работает плеер или есть идея? Пишите напрямую в Telegram: <a class="support-link" href="${SUPPORT_URL}" target="_blank" rel="noopener">@${SUPPORT_TG}</a></p></div><a class="support-btn" href="${SUPPORT_URL}" target="_blank" rel="noopener">💬 Написать @${SUPPORT_TG}</a></div>`;
+
+const SH='https://shikimori.io';
+const FILTERS=[
+ {k:'popular',n:'Популярное',shiki:'order=popularity&status=ongoing',an:{sort:'POPULARITY_DESC',status:'RELEASING'}},
+ {k:'ongoing',n:'Сейчас выходит',shiki:'order=popularity&status=ongoing',an:{sort:'TRENDING_DESC',status:'RELEASING'}},
+ {k:'top',n:'Топ',shiki:'order=ranked&status=released',an:{sort:'SCORE_DESC'}},
+ {k:'released',n:'Завершённые',shiki:'order=popularity&status=released',an:{sort:'POPULARITY_DESC',status:'FINISHED'}},
+ {k:'tv',n:'ТВ',shiki:'order=popularity&kind=tv',an:{sort:'POPULARITY_DESC',format:'TV'}},
+ {k:'movie',n:'Фильмы',shiki:'order=popularity&kind=movie',an:{sort:'POPULARITY_DESC',format:'MOVIE'}},
+ {k:'action',n:'Экшен',shiki:null,an:{sort:'POPULARITY_DESC',genre:'Action'}},
+ {k:'comedy',n:'Комедия',shiki:null,an:{sort:'POPULARITY_DESC',genre:'Comedy'}},
+ {k:'romance',n:'Романтика',shiki:null,an:{sort:'POPULARITY_DESC',genre:'Romance'}},
+ {k:'fantasy',n:'Фэнтези',shiki:null,an:{sort:'POPULARITY_DESC',genre:'Fantasy'}}
+];
+let cat=[],page=1,req=0,wait,note='',shDown=false;
+async function get(u,o,ms=6000){
+ const r=await fetch(u,{...o,signal:AbortSignal.timeout(ms)});
+ if(!r.ok){const e=Error('HTTP '+r.status);e.status=r.status;throw e}
+ return r.json();
+}
+const img=u=>u?(u.startsWith('http')?u:SH+u):'';
+const clean=t=>(t||'').replace(/<[^>]*>|\[[^\]]*\]/g,'');
+async function shiki(path){
+ if(shDown)throw 1;
+ try{return await get(SH+path,{},3500)}catch(e){
+  if(!e.status||e.status>=500||e.status===429||e.name==='TimeoutError'||e.name==='AbortError')shDown=true;
+  throw e;
+ }
+}
+async function ruNames(list){
+ const ids=list.filter(a=>a.ref).map(a=>`"${a.ref}"`).join(' ');if(!ids)return;
+ const q=`SELECT ?m ?l ?w WHERE{VALUES ?m{${ids}} ?i wdt:P4086 ?m. OPTIONAL{?i rdfs:label ?l FILTER(lang(?l)="ru")} OPTIONAL{?w schema:about ?i;schema:isPartOf <https://ru.wikipedia.org/>}}`;
+ try{
+  const j=await get('https://query.wikidata.org/sparql?format=json&query='+encodeURIComponent(q),{},4000);
+  for(const x of j.results.bindings){const a=list.find(a=>a.ref==x.m.value);if(a){if(x.l)a.t=x.l.value;if(x.w)a.w=x.w.value}}
+ }catch(e){}
+}
+async function ruIds(q){
+ const api='https://www.wikidata.org/w/api.php?format=json&origin=*&';
+ const s=await get(api+'action=query&list=search&srlimit=20&srsearch='+encodeURIComponent(q+' haswbstatement:P4086'));
+ const ids=s.query.search.map(x=>x.title);if(!ids.length)return [];
+ const e=await get(api+'action=wbgetentities&props=claims&ids='+ids.join('|'));
+ return ids.map(i=>+e.entities[i]?.claims?.P4086?.[0]?.mainsnak?.datavalue?.value).filter(Boolean);
+}
+const mapShiki=a=>({id:'s'+a.id,ref:a.id,t:a.russian||a.name,img:img(a.image?.original),s:[a.aired_on?.slice(0,4),+a.score>0?'★ '+(+a.score).toFixed(1):''].filter(Boolean).join(', ')});
+async function anilist(vars){
+ const query=`query($p:Int,$search:String,$ids:[Int],$genre:String,$format:MediaFormat,$status:MediaStatus,$sort:[MediaSort]){Page(page:$p,perPage:24){media(type:ANIME,isAdult:false,search:$search,idMal_in:$ids,genre:$genre,format:$format,status:$status,sort:$sort){id idMal title{romaji english}coverImage{large}seasonYear averageScore episodes}}}`;
+ const j=await get('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,variables:vars})});
+ return j.data.Page.media.map(m=>({id:m.idMal?'s'+m.idMal:'a'+m.id,ref:m.idMal,t:m.title.english||m.title.romaji,img:m.coverImage.large,s:[m.seasonYear,m.averageScore?'★ '+(m.averageScore/10).toFixed(1):''].filter(Boolean).join(', '),eps:m.episodes}));
+}
+async function find(q,n){
+ const f=FILTERS.find(x=>x.k===filterKey)||FILTERS[0];
+ if(q){
+  try{
+   const l=await shiki(`/api/animes?limit=24&page=${n}&censored=true&search=${encodeURIComponent(q)}`);
+   note='';
+   return l.map(mapShiki);
+  }catch(e){}
+  const v={p:n};
+  if(/[а-яё]/i.test(q)){
+   v.ids=await ruIds(q);
+   if(!v.ids.length||n>1)return [];
+   v.sort=['POPULARITY_DESC'];
+  } else {
+   v.search=q; v.sort=['SEARCH_MATCH'];
+  }
+  const l=await anilist(v);
+  await ruNames(l);
+  note='';
+  return l;
+ }
+ if(f.shiki){
+  try{
+   const l=await shiki(`/api/animes?limit=24&page=${n}&censored=true&${f.shiki}`);
+   note='';
+   return l.map(mapShiki);
+  }catch(e){}
+ }
+ const v={p:n};
+ if(f.an.genre)v.genre=f.an.genre;
+ if(f.an.format)v.format=f.an.format;
+ if(f.an.status)v.status=f.an.status;
+ v.sort=[f.an.sort||'POPULARITY_DESC'];
+ const l=await anilist(v);
+ await ruNames(l);
+ note='';
+ return l;
+}
+async function detail(a){
+ if(a.x)return a.x;
+ const x={d:a.d||'',eps:a.eps};
+ if(a.ref&&!shDown)try{
+  const j=await shiki('/api/animes/'+a.ref);
+  x.d=clean(j.description);x.eps=j.episodes_aired||j.episodes;
+ }catch(e){}
+ if(!x.d){
+  if(!a.w&&a.ref)await ruNames([a]);
+  if(a.w)try{x.d=(await get('https://ru.wikipedia.org/api/rest_v1/page/summary/'+a.w.split('/wiki/')[1],{},4000)).extract}catch(e){}
+ }
+ return a.x=x;
+}
+const card=a=>{cacheAnime(a);return `<button class="item" data-open="${a.id}">${a.img?`<img class="poster" loading="lazy" src="${esc(a.img)}" alt="">`:poster({k:'映',h:a.h||280})}<b>${esc(a.t)}</b><small>${esc(a.s||a.g||'')}</small></button>`};
+
+function renderFilters(){
+ const box=$('#filters');if(!box)return;
+ const q=$('#q').value.trim();
+ box.innerHTML=FILTERS.map(f=>`<button class="chip ${(!q&&f.k===filterKey)?'on':''}" data-filter="${f.k}">${f.n}</button>`).join('')+`<button class="chip rand" id="randBtn">🎲 Случайное</button>`;
+ box.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+  filterKey=b.dataset.filter;
+  $('#q').value='';
+  renderFilters();
+  catalog(1);
+  scrollTo({top:0,behavior:'smooth'});
+ });
+ const rb=$('#randBtn');if(rb)rb.onclick=randomAnime;
+}
+function renderRecent(){
+ const wrap=$('#recentWrap');if(!wrap)return;
+ if(!recent.length){wrap.innerHTML='';return}
+ wrap.innerHTML=`<div class="recent-wrap"><div class="recent-head"><h3>Продолжить просмотр</h3></div><div class="recent">${recent.map(a=>{
+  cacheAnime(a);
+  return `<button class="recent-item" data-open="${a.id}">${a.img?`<img loading="lazy" src="${esc(a.img)}" alt="">`:poster({k:'映',h:a.h||280})}<b>${esc(a.t)}</b></button>`;
+ }).join('')}</div></div>`;
+}
+function addRecent(a){
+ const item={id:a.id,t:a.t,img:a.img,s:a.s||'',ref:a.ref,eps:a.eps};
+ recent=[item,...recent.filter(x=>x.id!==a.id)].slice(0,12);
+ try{localStorage.setItem('ar_recent',JSON.stringify(recent))}catch(e){}
+}
+let top10Cache=null,top10Ts=0;
+async function loadTop10(){
+ const box=$('#top10Wrap');if(!box)return;
+ const draw=list=>{
+  if(!box.isConnected||!list||!list.length){if(box.isConnected)box.innerHTML='';return}
+  box.innerHTML=`<div class="recent-wrap"><div class="recent-head"><h3>Топ-10</h3></div><div class="recent">${list.map(a=>{
+   cacheAnime(a);
+   return `<button class="recent-item" data-open="${a.id}">${a.img?`<img loading="lazy" src="${esc(a.img)}" alt="">`:poster({k:'映',h:a.h||280})}<b>${esc(a.t)}</b></button>`;
+  }).join('')}</div></div>`;
+ };
+ if(top10Cache&&Date.now()-top10Ts<600000){draw(top10Cache);return}
+ try{
+  let list;
+  try{const l=await shiki('/api/animes?limit=10&page=1&censored=true&order=ranked');list=l.map(mapShiki);}
+  catch(e){const l=await anilist({p:1,sort:['SCORE_DESC']});await ruNames(l);list=l.slice(0,10);}
+  list=list.slice(0,10);
+  if(!list.length)return;
+  top10Cache=list;top10Ts=Date.now();
+  draw(list);
+ }catch(e){}
+}
+
+async function loadLeaderboard(){
+ const box=$('#leaderboardWrap');if(!box)return;
+ try{
+  const list=await db('profiles?select=id,nick,avatar,role,xp&order=xp.desc&limit=10');
+  if(!box.isConnected)return;
+  if(!list||!list.length){box.innerHTML='';return}
+  box.innerHTML=`<div class="lb-wrap"><div class="lb-head"><h3>Топ игроков</h3></div><div class="lb-list">${list.map((p,i)=>{
+   const xp=+p.xp||0,lvl=levelOf(xp),place=i+1;
+   const cls=place===1?'top1':place===2?'top2':place===3?'top3':'';
+   return `<div class="lb-row"><div class="lb-place ${cls}">${place}</div>${ava({nick:p.nick,p:p.avatar})}<div class="lb-info"><div class="lb-nick">${esc(p.nick||'?')}</div><div class="lb-sub">${comBadge(p.role)||''}Ур. ${lvl}</div></div><div class="lb-xp">${xp} XP</div></div>`;
+  }).join('')}</div></div>`;
+ }catch(e){}
+}
+
+function home(){
+ view='home';setHash(null);resetMeta();
+ stop();
+ app.innerHTML=`<div id="top"></div>
+ <div class="filters" id="filters"></div>
+ <div id="recentWrap"></div>
+ <div id="top10Wrap"></div>
+ <div id="leaderboardWrap"></div>
+ <p class="dim" id="st"></p>
+ <div class="grid" id="grid"></div>
+ <div class="bar"><button id="more" hidden>Показать ещё</button></div>`;
+ renderFilters();renderRecent();loadTop10();loadLeaderboard();catalog(1);
+}
+let si=0,auto;
+async function slide(i){
+ clearTimeout(auto);const top=$('#top');if(!top||!top.isConnected)return;
+ if($('#q').value.trim()||!cat.length){top.innerHTML='';return}
+ const list=cat.slice(0,5);si=i%list.length;const f=list[si];
+ await detail(f);
+ if(!top.isConnected||si!=i%list.length)return;
+ const d=f.x.d,tags=[f.s,f.x.eps&&f.x.eps+' эп.'];
+ top.innerHTML=`<section class="banner">${f.img?`<img class="bg" src="${esc(f.img)}" alt="">`:''}<div><div class="tags">${tags.filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}</div><h2>${esc(f.t)}</h2><p class="desc">${esc(d)}</p><div class="act"><button class="main" data-open="${f.id}">▶ Смотреть</button><button data-open="${f.id}">Подробнее</button></div><div class="dots">${list.map((_,k)=>`<button data-s="${k}" class="${k==si?'on':''}" aria-label="Слайд ${k+1}"></button>`).join('')}</div></div></section><br>`;
+ auto=setTimeout(()=>slide(si+1),7000);
+}
+async function catalog(n){
+ const me=++req,st=$('#st'),grid=$('#grid'),more=$('#more');
+ if(n==1){cat=[];if(grid)grid.innerHTML='';}
+ st.textContent='Загрузка…';more.hidden=true;
+ const home1=n==1&&!$('#q').value.trim();
+ const cacheKey='ar_cache_v3_'+(filterKey||'popular');
+ if(home1)try{const c=JSON.parse(localStorage.getItem(cacheKey));if(c?.length){cat=c;grid.innerHTML=c.map(card).join('');st.textContent='';slide(0)}}catch(e){}
+ try{
+  const l=await find($('#q').value.trim(),n);
+  if(me!=req||!grid||!grid.isConnected)return;
+  if(n==1){cat=[]}
+  page=n;cat.push(...l);
+  if(home1)try{localStorage.setItem(cacheKey,JSON.stringify(l))}catch(e){}
+  grid.innerHTML=cat.map(card).join('');
+  [...grid.children].forEach((el,i)=>el.style.setProperty('--i',i%24<12?i%24:12));
+  if(n==1)slide(0);
+  st.textContent=cat.length?note:'Ничего не найдено.';
+  more.hidden=l.length<24;more.onclick=()=>catalog(page+1);
+ }catch(e){if(me==req&&st.isConnected){st.textContent='Каталог не загрузился. Проверьте интернет. ';const b=document.createElement('button');b.textContent='Повторить';b.onclick=()=>catalog(n);st.append(b)}}
+}
+function goBackView(){
+ if(view==='lists')listsView();
+ else if(view==='me')profile();
+ else home();
+}
+async function openAnime(a){cacheAnime(a);info(a)}
+async function openById(id){
+ let a=animeCache.get(id)||cat.find(x=>x.id===id)||user()?.l[id]?.a||recent.find(x=>x.id===id);
+ if(!a){
+  if(id.startsWith('s')){
+   const ref=+id.slice(1);
+   if(ref){
+    try{
+     const j=await shiki('/api/animes/'+ref);
+     if(j)a={id:'s'+j.id,ref:j.id,t:j.russian||j.name,img:img(j.image?.original),s:[j.aired_on?.slice(0,4),+j.score>0?'★ '+(+j.score).toFixed(1):''].filter(Boolean).join(', '),eps:j.episodes_aired||j.episodes,x:{d:clean(j.description),eps:j.episodes_aired||j.episodes}};
+    }catch(e){}
+    if(!a)try{
+     const query=`query($id:Int){Media(idMal:$id,type:ANIME){id idMal title{romaji english}coverImage{large}seasonYear averageScore episodes description(asHtml:false)}}`;
+     const j=await get('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,variables:{id:ref}})});
+     const m=j.data.Media;
+     if(m){
+      a={id:'s'+ref,ref,t:m.title.english||m.title.romaji,img:m.coverImage.large,s:[m.seasonYear,m.averageScore?'★ '+(m.averageScore/10).toFixed(1):''].filter(Boolean).join(', '),eps:m.episodes,d:clean(m.description)};
+      await ruNames([a]);
+     }
+    }catch(e){}
+   }
+  } else if(id.startsWith('a')){
+   const aid=+id.slice(1);
+   if(aid)try{
+    const query=`query($id:Int){Media(id:$id,type:ANIME){id idMal title{romaji english}coverImage{large}seasonYear averageScore episodes description(asHtml:false)}}`;
+    const j=await get('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query,variables:{id:aid}})});
+    const m=j.data.Media;
+    if(m){
+     a={id:m.idMal?'s'+m.idMal:'a'+m.id,ref:m.idMal,t:m.title.english||m.title.romaji,img:m.coverImage.large,s:[m.seasonYear,m.averageScore?'★ '+(m.averageScore/10).toFixed(1):''].filter(Boolean).join(', '),eps:m.episodes,d:clean(m.description)};
+     await ruNames([a]);
+    }
+   }catch(e){}
+  }
+ }
+ if(!a){
+  app.innerHTML=`<div class="bar"><button id="back">Назад</button></div><p class="dim">Не удалось открыть аниме. Возможно, ссылка устарела.</p>`;
+  $('#back').onclick=()=>goBackView();
+  return;
+ }
+ cacheAnime(a);info(a);
+}
+async function randomAnime(){
+ let pool=cat.slice();
+ if(!pool.length){try{pool=await find('',1)}catch(e){}}
+ if(!pool.length)return;
+ let a=pool[Math.floor(Math.random()*pool.length)];
+ if(pool.length>1&&a.id===currentAnimeId)a=pool[(pool.indexOf(a)+1)%pool.length];
+ openAnime(a);
+}
+async function info(a){
+ stop();cacheAnime(a);currentAnimeId=a.id;setHash(a.id);addRecent(a);
+ app.innerHTML='<p class="dim">Загрузка…</p>';
+ const me=++req;
+ const x=await detail(a);
+ if(me!=req)return;
+ const src=a.ref?`https://kodikplayer.com/find-player?shikimoriID=${encodeURIComponent(a.ref)}`:'';
+ const url='https://animerums.online/#/anime/'+encodeURIComponent(a.id);
+ setMeta({title:(a.t||'Аниме')+' — ANIME RUMS',desc:(x.d||'Смотреть аниме онлайн на ANIME RUMS').slice(0,160),img:a.img||META_DEF.img,url});
+ app.innerHTML=`<div class="bar"><button id="back">Назад</button><button id="share">Поделиться</button></div>
+ <div class="info">${a.img?`<img src="${esc(a.img)}" alt="">`:''}<div><h2>${esc(a.t)}</h2><div class="info-head-row"><p class="dim">${esc([a.s,x.eps&&'серий: '+x.eps].filter(Boolean).join(', '))}</p><span id="viewsBadge" class="views-badge" hidden></span></div><p>${esc(x.d||'Описания на русском пока нет.')}</p></div></div>
+ <div id="pl"></div><div id="soc"></div>`;
+ $('#pl').innerHTML=src
+  ?`<h3>Смотреть онлайн</h3><div class="screen"><iframe src="${esc(src)}" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" title="Плеер Kodik"></iframe></div><p class="dim">Плеер Kodik сам находит доступные серии и озвучки по ID Shikimori. За каждую минуту просмотра — +10 XP.</p>`
+  :'<p class="dim">Видео пока нет.</p>';
+ $('#back').onclick=()=>{setHash(null);currentAnimeId=null;goBackView()};
+ $('#share').onclick=async()=>{
+  const shareUrl=location.href, title=(a.t||'Аниме')+' — ANIME RUMS';
+  try{
+   if(navigator.share)await navigator.share({title,text:'Смотреть на ANIME RUMS',url:shareUrl});
+   else{await navigator.clipboard.writeText(shareUrl);toast('Ссылка скопирована')}
+  }catch(e){
+   if(e.name!=='AbortError'){
+    try{await navigator.clipboard.writeText(shareUrl);toast('Ссылка скопирована')}
+    catch(_){prompt('Скопируйте ссылку:',shareUrl)}
+   }
+  }
+ };
+ db('rpc/increment_anime_view',{method:'POST',body:{aid:a.id}}).then(v=>{
+  if(me!=req)return;
+  const vb=$('#viewsBadge');
+  const n=+v;
+  if(vb&&Number.isFinite(n)&&n>=0){vb.hidden=false;vb.textContent='👁 '+n+' просмотров'}
+ }).catch(()=>{});
+ if(src) startWatchTimer(a);
+ social(a);
+ scrollTo(0,0);
+}
+
+const SB='https://crfhzaxzjevcfhixmavl.supabase.co',KEY='sb_publishable_NIwOZrzZUgtHUiC6TKTWBQ_c9dhUGtr';
+let sess=null,ME=null,busy;try{sess=JSON.parse(localStorage.getItem('ar_sess'))}catch(e){}
+const keep=s=>{sess=s?{access_token:s.access_token,refresh_token:s.refresh_token,expires_at:s.expires_at||Date.now()/1000+s.expires_in,id:s.user.id}:null;try{localStorage.setItem('ar_sess',JSON.stringify(sess))}catch(e){}};
+async function call(path,{method='GET',body,token,prefer}={}){
+ const h={apikey:KEY,'Content-Type':'application/json'};if(token)h.Authorization='Bearer '+token;if(prefer)h.Prefer=prefer;
+ const r=await fetch(SB+path,{method,headers:h,body:body&&JSON.stringify(body),signal:AbortSignal.timeout(10000)}),t=await r.text(),j=t?JSON.parse(t):null;
+ if(!r.ok){const e=Error(j?.msg||j?.message||j?.error_description||'Ошибка '+r.status);e.status=r.status;e.code=j?.error_code;throw e}
+ return j;
+}
+async function token(){
+ if(!sess)return;
+ if(sess.expires_at-60<Date.now()/1000){
+  busy||=call('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:sess.refresh_token}}).then(keep).catch(e=>{if(e.status<500){keep(null);ME=null}throw e}).finally(()=>busy=null);
+  await busy;
+ }
+ return sess?.access_token;
+}
+const db=async(path,o={})=>call('/rest/v1/'+path,{...o,token:await token()});
+async function loadMe(){
+ if(!sess){ME=null;return}
+ await token();const id=sess.id;
+ const [p,l]=await Promise.all([db('profiles?id=eq.'+id),db('lists?user_id=eq.'+id)]);
+ if(!p[0])throw Error('Профиль не найден.');
+ ME={id,nick:p[0].nick,p:p[0].avatar,role:p[0].role||'user',xp:+p[0].xp||0,l:Object.fromEntries(l.map(x=>[x.anime_id,{st:x.status,a:x.anime}]))};
+}
+let ready=loadMe().catch(()=>{});
+const user=()=>ME;
+const ST=['Смотрю','В планах','Просмотрено','Брошено'];
+let tab=ST[0];
+const ava=u=>u?.p?.startsWith('data:image/')?`<img class="ava" src="${esc(u.p)}" alt="">`:`<span class="ava">${esc((u?.nick||'?')[0].toUpperCase())}</span>`;
+
+const CROWN=`<svg viewBox="0 0 24 24"><path d="M3 18h18l-2-10-5 4-2-7-2 7-5-4z"/></svg>`;
+const FLASK=`<svg viewBox="0 0 24 24"><path d="M9 3h6v2l-1 2v4.5l4.5 7.5a2 2 0 0 1-1.7 3H7.2a2 2 0 0 1-1.7-3L10 11.5V7L9 5V3z"/></svg>`;
+const SHIELD=`<svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5l8-3z"/></svg>`;
+const ROLE={owner:['Владелец','',CROWN],admin:['Админ','admin',SHIELD],tester:['Тестер','tester',FLASK],user:null};
+const roleLine=r=>{const x=ROLE[r];return x?`<div class="role-line ${x[1]}">${x[2]}<span>${x[0]}</span></div>`:''};
+const comBadge=r=>{const x=ROLE[r];return x?`<span class="com-badge">${x[2]}${x[0]}</span>`:''};
+const ru=e=>({invalid_credentials:'Неверная почта или пароль.',email_not_confirmed:'Почта не подтверждена. Откройте письмо от Supabase.',user_already_exists:'Эта почта уже зарегистрирована.',weak_password:'Пароль слишком простой, нужно минимум 6 символов.',over_email_send_rate_limit:'Лимит писем исчерпан. Отключите подтверждение почты в Supabase или подождите.'}[e.code]||(/Database error/.test(e.message)?'Ошибка базы: проверь, что выполнен SQL (parent_id, delete_comment_safe, anime_views, add_xp).':'Не получилось: '+e.message));
+
+const DEF={acc:'#8b5cf6',bg:'aurora',glass:'on',fx:'on',cols:'2',shape:'soft'};
+let cfg={...DEF};try{cfg={...DEF,...JSON.parse(localStorage.getItem('ar_cfg'))}}catch(e){}
+function paint(){const r=document.documentElement;r.style.setProperty('--acc',cfg.acc);for(const k of ['bg','glass','fx','cols','shape'])r.dataset[k]=cfg[k]}
+const OPT=[['Цвет','acc',['#8b5cf6','#e0407b','#1f7ae0','#0f9d76','#d9621e','#c83232']],['Фон','bg',{aurora:'Сияние',night:'Ночь',black:'Чёрный'}],['Стекло','glass',{on:'Включено',off:'Выключено'}],['Анимации и снег','fx',{on:'Включены',off:'Выключены'}],['Постеров в ряд на телефоне','cols',{2:'Два',3:'Три'}],['Углы постеров','shape',{square:'Острые',soft:'Мягкие',round:'Круглые'}]];
+function settings(){
+ let box=$('#set');if(!box){box=document.createElement('section');box.id='set';box.className='set';app.append(box)}
+ box.innerHTML='<h3>Оформление</h3>'+OPT.map(([n,k,v])=>`<p>${n}</p><div class="row">${k=='acc'?v.map(c=>`<button class="sw${cfg.acc==c?' on':''}" style="background:${c}" data-k="acc" data-v="${c}" aria-label="Цвет ${c}"></button>`).join(''):Object.entries(v).map(([x,l])=>`<button class="${cfg[k]==x?'on':''}" data-k="${k}" data-v="${x}">${l}</button>`).join('')}</div>`).join('')+'<p></p><div class="row"><button data-k="reset">Сбросить</button></div>';
+ box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{b.dataset.k=='reset'?cfg={...DEF}:cfg[b.dataset.k]=b.dataset.v;try{localStorage.setItem('ar_cfg',JSON.stringify(cfg))}catch(e){}paint();settings()});
+}
+paint();
+
+async function listsView(){
+ view='lists';setHash(null);
+ stop();const mine=++req;
+ app.innerHTML='<p class="dim">Загрузка…</p>';
+ await ready;
+ if(sess&&!ME)try{await loadMe()}catch(e){if(mine!=req)return;if(sess){app.innerHTML=`<p>${esc(ru(e))}</p><div class="bar"><button id="again">Повторить</button><button id="toProf">В профиль</button></div>`;$('#again').onclick=listsView;$('#toProf').onclick=()=>{profile();mark('me')};return}}
+ if(mine!=req)return;
+ const u=user();
+ if(!u){
+  app.innerHTML=`<h2>Мои списки</h2><p class="dim" style="margin:10px 0 14px">Списки сохраняются в аккаунте. Войдите или создайте аккаунт.</p><div class="bar" style="justify-content:flex-start"><button class="main" id="toProf">Войти в профиль</button></div>${supportCard()}`;
+  $('#toProf').onclick=()=>{profile();mark('me')};
+  return;
+ }
+ const items=Object.values(u.l),l=items.filter(x=>x.st==tab).map(x=>x.a);
+ const ICONS={'Смотрю':`<svg class="play" viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"/></svg>`,'В планах':`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`,'Просмотрено':`<svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>`,'Брошено':`<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>`};
+ app.innerHTML=`
+  <h2 style="margin:4px 0 12px">Мои списки</h2>
+  <div class="stat-grid">${ST.map(t=>`<button class="stat-btn ${t==tab?'on':''} ${t=='Смотрю'?'play':''}" data-t="${t}">${ICONS[t]}<span>${t} <span class="cnt">${items.filter(x=>x.st==t).length}</span></span></button>`).join('')}</div>
+  ${l.length?`<div class="grid">${l.map(card).join('')}</div>`:`<p class="dim">В разделе «${esc(tab)}» пока пусто.</p>`}`;
+ app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;listsView()});
+}
+
+async function profile(){
+ view='me';setHash(null);
+ stop();const mine=++req;
+ app.innerHTML='<p class="dim">Загрузка…</p>';
+ await ready;
+ if(sess&&!ME)try{await loadMe()}catch(e){if(mine!=req)return;if(sess){app.innerHTML=`<p>${esc(ru(e))}</p><div class="bar"><button id="again">Повторить</button><button id="out">Выйти</button></div>`;$('#again').onclick=profile;$('#out').onclick=()=>{keep(null);profile()};return}}
+ if(mine!=req)return;
+ const u=user();
+ if(!u){
+  const guestXp=parseInt(localStorage.getItem('ar_guest_xp'))||0;
+  app.innerHTML=`<form id="f"><h2>Аккаунт</h2>${guestXp>0?`<p style="margin-bottom:8px">На этом устройстве: <b>Ур. ${levelOf(guestXp)}</b> • ${guestXp} XP<br><small class="dim">Войдите, чтобы сохранить XP в аккаунте.</small></p>`:''}<input name="mail" type="email" placeholder="Почта" required autocomplete="email" aria-label="Почта"><input name="pw" type="password" placeholder="Пароль" required minlength="6" autocomplete="current-password" aria-label="Пароль"><input name="nick" placeholder="Ник (только для регистрации)" maxlength="20" aria-label="Ник"><button class="main" name="in">Войти</button><button name="reg">Создать аккаунт</button><p id="err" role="alert"></p></form><div id="supSlot"></div>`;
+  $('#supSlot').innerHTML=supportCard();
+  $('#f').onsubmit=async e=>{e.preventDefault();const f=e.target.elements,reg=e.submitter?.name=='reg',nick=f.nick.value.trim(),out=$('#err'),body={email:f.mail.value.trim(),password:f.pw.value};
+   if(reg&&!nick)return out.textContent='Придумайте ник.';
+   if(reg)body.data={nick};
+   out.textContent='Подождите…';
+   try{const r=await call(reg?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',body});
+    if(!r.access_token)return out.textContent='Откройте письмо на почте, подтвердите адрес и войдите.';
+    keep(r);await loadMe();profile()}catch(x){out.textContent=ru(x)}};
+  settings();return;
+ }
+ const items=Object.values(u.l);
+ app.innerHTML=`
+ <div class="prof-card">
+   <div class="prof-ava-wrap">${ava(u)}</div>
+   <div class="prof-info">
+     <div class="prof-name">${esc(u.nick)}</div>
+     ${roleLine(u.role)}
+     <div class="xp-mini" id="xpDisplay"></div>
+     <div id="rankLine" class="dim" style="font-size:12px;margin-top:4px"></div>
+     <div><label class="pick">Сменить фото <svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><input id="ph" type="file" accept="image/*" hidden></label></div>
+   </div>
+   <button id="out">Выйти</button>
+ </div>
+ <section class="set" style="margin-top:0">
+   <h3>Мои списки</h3>
+   <p>Сохранено аниме: ${items.length}</p>
+   <div class="row"><button class="main" id="openLists">Открыть мои списки</button></div>
+ </section>
+ ${supportCard()}`;
+ updateXpUI();
+ (async()=>{
+  try{
+   const ahead=await db(`profiles?select=id&xp=gt.${u.xp}&limit=1000`);
+   const place=(ahead?ahead.length:0)+1;
+   const rl=$('#rankLine');if(rl)rl.textContent=`Место в рейтинге: #${place}`;
+  }catch(e){}
+ })();
+ $('#out').onclick=async()=>{try{await call('/auth/v1/logout?scope=local',{method:'POST',token:await token()})}catch(e){}keep(null);ME=null;profile()};
+ $('#openLists').onclick=()=>{listsView();mark('lists')};
+ $('#ph').onchange=e=>{const file=e.target.files[0];if(!file)return;const im=new Image(),url=URL.createObjectURL(file);
+  im.onload=async()=>{const c=document.createElement('canvas'),m=Math.min(im.width,im.height);c.width=c.height=180;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,180,180);URL.revokeObjectURL(url);const p=c.toDataURL('image/jpeg',.82);
+   try{await db('profiles?id=eq.'+u.id,{method:'PATCH',body:{avatar:p}});u.p=p;profile()}catch(x){alert(ru(x))}};
+  im.onerror=()=>alert('Это фото не открылось. Выберите JPG или PNG.');im.src=url};
+ settings();
+}
+
+async function social(a){
+ const box=$('#soc');if(!box)return;
+ await ready;
+ let list=[],fail='';
+ try{list=await db(`comments?anime_id=eq.${encodeURIComponent(a.id)}&select=*,profiles(nick,avatar,role)&order=created_at.desc&limit=200`)}catch(e){fail=ru(e)}
+ if(!box.isConnected)return;
+ const u=user(),cur=u?.l[a.id]?.st;
+ const isStaff=!!(u&&['owner','admin'].includes(u.role));
+ let replyTo=null;
+
+ const renderCom=(c)=>{
+  const d=new Date(c.created_at).toLocaleDateString('ru');
+  const own=c.user_id==u?.id;
+  const canDel=own||isStaff;
+  return `<div class="com">${ava({nick:c.profiles?.nick,p:c.profiles?.avatar})}<div><b>${esc(c.profiles?.nick||'?')}</b>${comBadge(c.profiles?.role)} <small class="dim">${d}</small><p>${esc(c.body)}</p><div class="com-actions"><button type="button" data-reply="${c.id}" data-nick="${esc(c.profiles?.nick||'')}">Ответить</button>${canDel?`<button type="button" data-del="${c.id}" data-own="${own?1:0}">${own?'Удалить':'Удалить (мод.)'}</button>`:''}</div></div></div>`;
+ };
+
+ const ids=new Set(list.map(c=>String(c.id)));
+ const roots=[],children={};
+ for(const c of list){
+  const pid=c.parent_id!=null?String(c.parent_id):null;
+  if(pid&&ids.has(pid)){(children[pid]||=[]).push(c);}
+  else roots.push(c);
+ }
+ for(const k in children)children[k].sort((x,y)=>new Date(x.created_at)-new Date(y.created_at));
+
+ const htmlComments=roots.map(c=>{
+  const kids=(children[String(c.id)]||[]).map(r=>renderCom(r)).join('');
+  return `<div class="thread">${renderCom(c)}${kids?`<div class="replies">${kids}</div>`:''}</div>`;
+ }).join('');
+
+ box.innerHTML=`
+ <div class="chips">${ST.map(t=>`<button data-st="${t}" class="${t==cur?'on':''}">${t}</button>`).join('')}</div>
+ <h3>Комментарии (${list.length})</h3>
+ ${fail?`<p>${esc(fail)}</p>`:''}
+ ${u?`<form id="cf">
+   <div id="replyBox" class="reply-box" hidden><span>Ответ для <b id="replyNick"></b></span><button type="button" id="cancelReply">✕</button></div>
+   <textarea name="t" required maxlength="500" rows="3" placeholder="Напишите комментарий" aria-label="Комментарий"></textarea>
+   <button class="main">Отправить</button>
+ </form>`:`<p><button class="main" id="go">Войти, чтобы писать и вести списки</button></p>`}
+ ${htmlComments||'<p class="dim">Комментариев пока нет. Будь первым!</p>'}
+ <p class="dim" style="font-size:12.5px;margin-top:14px">Проблема с сайтом или плеером? <a class="support-link" href="${SUPPORT_URL}" target="_blank" rel="noopener">Написать @${SUPPORT_TG}</a></p>`;
+
+ const act=async fn=>{try{await fn();social(a)}catch(e){alert(ru(e))}};
+ box.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{if(!u)return profile();const t=b.dataset.st;act(async()=>{
+  if(cur==t){await db(`lists?user_id=eq.${u.id}&anime_id=eq.${encodeURIComponent(a.id)}`,{method:'DELETE'});delete u.l[a.id]}
+  else{const m={id:a.id,t:a.t,img:a.img,s:a.s,ref:a.ref,d:a.d,link:a.link};await db('lists',{method:'POST',prefer:'resolution=merge-duplicates',body:{user_id:u.id,anime_id:a.id,status:t,anime:m}});u.l[a.id]={st:t,a:m}}})});
+ box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.del,own=b.dataset.own==='1';
+  act(async()=>{
+   try{await db('rpc/delete_comment_safe',{method:'POST',body:{cid:String(id)}});}
+   catch(e){if(own)await db('comments?id=eq.'+encodeURIComponent(id),{method:'DELETE'});else throw e;}
+  });
+ });
+ box.querySelectorAll('[data-reply]').forEach(b=>b.onclick=()=>{
+  if(!u)return profile();
+  replyTo={id:b.dataset.reply,nick:b.dataset.nick||'пользователю'};
+  const rb=$('#replyBox');if(rb){rb.hidden=false;$('#replyNick').textContent='@'+replyTo.nick;}
+  const ta=$('#cf textarea');if(ta){ta.focus();ta.scrollIntoView({block:'center',behavior:'smooth'});}
+ });
+ if($('#cancelReply'))$('#cancelReply').onclick=()=>{replyTo=null;$('#replyBox').hidden=true;};
+ if($('#go'))$('#go').onclick=profile;
+ if($('#cf'))$('#cf').onsubmit=e=>{e.preventDefault();const t=e.target.elements.t.value.trim();if(!t)return;
+  const body={anime_id:a.id,body:t};
+  if(replyTo)body.parent_id=String(replyTo.id);
+  act(()=>db('comments',{method:'POST',body}));
+ };
+}
+
+const go=()=>{$('#q').value='';home();scrollTo(0,0)};
+$('#home').onclick=go;$('#logo').onclick=go;$('#me').onclick=profile;$('#add').onclick=profile;
+$('#lists').onclick=listsView;
+$('#fnd').onclick=()=>{scrollTo(0,0);$('#q').focus()};
+app.onclick=e=>{
+ const sd=e.target.closest('[data-s]');if(sd)return slide(+sd.dataset.s);
+ const o=e.target.closest('[data-open]');
+ if(o){const id=o.dataset.open;const x=animeCache.get(id)||cat.find(a=>a.id==id)||user()?.l[id]?.a||recent.find(a=>a.id==id);if(x)openAnime(x);else openById(id)}
+};
+$('#q').oninput=()=>{clearTimeout(wait);wait=setTimeout(home,500)};
+
+const fx=$('#fx'),c2=fx.getContext('2d'),dots=Array.from({length:45},()=>[Math.random(),Math.random(),Math.random()*2+.5]);
+const fit=()=>{fx.width=innerWidth;fx.height=innerHeight};addEventListener('resize',fit);fit();
+(function snow(n){c2.clearRect(0,0,fx.width,fx.height);c2.fillStyle='#cfb8ff';
+ for(const [x,y,r] of dots){c2.globalAlpha=.2+.2*Math.sin(n/600+x*9);c2.beginPath();c2.arc((x*fx.width+Math.sin(n/2000+y*7)*30),(y*fx.height+n*r/90)%fx.height,r,0,7);c2.fill()}
+ requestAnimationFrame(snow)})(0);
+let tx=0;
+app.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+app.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(e.target.closest('.banner')&&Math.abs(d)>50)slide((si+(d<0?1:Math.min(cat.length,5)-1))%Math.min(cat.length,5))});
+
+function mark(id){const b=[...document.querySelectorAll('nav button')],i=b.findIndex(x=>x.id==id),d=$('#ind');
+ b.forEach((x,k)=>x.classList.toggle('on',k==i));d.style.transform=`translateX(${i*100}%)`}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)mark(b.id)});
+$('#logo').addEventListener('click',()=>mark('home'));$('#add').addEventListener('click',()=>mark('me'));$('#q').addEventListener('focus',()=>mark('fnd'));
+
+window.addEventListener('hashchange',()=>{
+ const m=location.hash.match(/^#\/anime\/(.+)$/);
+ if(m){
+  const id=decodeURIComponent(m[1]);
+  if(id!==currentAnimeId)openById(id);
+ } else {
+  if(view==='lists'){listsView();mark('lists')}
+  else if(view==='me'){profile();mark('me')}
+  else {home();mark('home')}
+ }
+});
+
+const _hm=location.hash.match(/^#\/anime\/(.+)$/);
+if(_hm)openById(decodeURIComponent(_hm[1]));else home();
+mark('home');
+
+/* Онлайн-счётчик через Supabase Realtime Presence */
+(function initOnline(){
+  try{
+    if(typeof supabase==='undefined')return;
+    const sbClient=supabase.createClient(SB,KEY);
+    const key='u-'+Date.now()+'-'+Math.random().toString(36).slice(2,8);
+    const channel=sbClient.channel('online-users',{
+      config:{presence:{key}}
+    });
+    channel
+      .on('presence',{event:'sync'},()=>{
+        const state=channel.presenceState();
+        const count=Object.keys(state).length;
+        const el=document.getElementById('onlineCount');
+        if(el){
+          el.hidden=false;
+          el.textContent=count+' онлайн';
+        }
+      })
+      .subscribe(async status=>{
+        if(status==='SUBSCRIBED'){
+          await channel.track({online_at:new Date().toISOString()});
+        }
+      });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
