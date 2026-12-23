@@ -129,6 +129,22 @@ form input,form textarea{width:100%;background:var(--bg)}#cf{max-width:none;marg
 .toast.show{opacity:1}
 .toast.xp{background:linear-gradient(135deg,#6d28d9,#a855f7);border-color:#ffd25e;color:#fff;font-weight:800;box-shadow:0 10px 30px #000a,0 0 26px #ffd25e55}
 
+/* Лидерборд */
+.lb-wrap{margin:0 0 16px}
+.lb-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+.lb-head h3{margin:0;font-size:15px}
+.lb-list{display:grid;gap:6px}
+.lb-row{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:14px;background:#130e22cc;border:1px solid #7c4dff33}
+.lb-place{width:26px;text-align:center;font-weight:800;font-size:14px;color:#b9a1ff;flex:none}
+.lb-place.top1{color:#ffd25e;text-shadow:0 0 10px #ffd25e88}
+.lb-place.top2{color:#d8d8e0}
+.lb-place.top3{color:#cd7f32}
+.lb-ava{width:32px;height:32px;font-size:13px}
+.lb-info{flex:1;min-width:0}
+.lb-nick{font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-sub{font-size:11px;color:var(--dim);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lb-xp{font-weight:700;font-size:12.5px;color:#ffd25e;white-space:nowrap}
+
 .com-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:#c4a8ff;margin-left:6px;vertical-align:middle}
 .com-badge svg{width:12px;height:12px;fill:#b18cff}
 .screen{position:relative;background:#000;border-radius:16px;overflow:hidden;margin:12px 0;aspect-ratio:16/9;box-shadow:0 20px 50px -15px #000,0 0 0 1px #7c4dff44}
@@ -437,6 +453,21 @@ async function loadTop10(){
   draw(list);
  }catch(e){}
 }
+
+async function loadLeaderboard(){
+ const box=$('#leaderboardWrap');if(!box)return;
+ try{
+  const list=await db('profiles?select=id,nick,avatar,role,xp&order=xp.desc&limit=10');
+  if(!box.isConnected)return;
+  if(!list||!list.length){box.innerHTML='';return}
+  box.innerHTML=`<div class="lb-wrap"><div class="lb-head"><h3>Топ игроков</h3></div><div class="lb-list">${list.map((p,i)=>{
+   const xp=+p.xp||0,lvl=levelOf(xp),place=i+1;
+   const cls=place===1?'top1':place===2?'top2':place===3?'top3':'';
+   return `<div class="lb-row"><div class="lb-place ${cls}">${place}</div>${ava({nick:p.nick,p:p.avatar})}<div class="lb-info"><div class="lb-nick">${esc(p.nick||'?')}</div><div class="lb-sub">${comBadge(p.role)||''}Ур. ${lvl}</div></div><div class="lb-xp">${xp} XP</div></div>`;
+  }).join('')}</div></div>`;
+ }catch(e){}
+}
+
 function home(){
  view='home';setHash(null);resetMeta();
  stop();
@@ -444,10 +475,11 @@ function home(){
  <div class="filters" id="filters"></div>
  <div id="recentWrap"></div>
  <div id="top10Wrap"></div>
+ <div id="leaderboardWrap"></div>
  <p class="dim" id="st"></p>
  <div class="grid" id="grid"></div>
  <div class="bar"><button id="more" hidden>Показать ещё</button></div>`;
- renderFilters();renderRecent();loadTop10();catalog(1);
+ renderFilters();renderRecent();loadTop10();loadLeaderboard();catalog(1);
 }
 let si=0,auto;
 async function slide(i){
@@ -674,6 +706,7 @@ async function profile(){
      <div class="prof-name">${esc(u.nick)}</div>
      ${roleLine(u.role)}
      <div class="xp-mini" id="xpDisplay"></div>
+     <div id="rankLine" class="dim" style="font-size:12px;margin-top:4px"></div>
      <div><label class="pick">Сменить фото <svg viewBox="0 0 24 24"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg><input id="ph" type="file" accept="image/*" hidden></label></div>
    </div>
    <button id="out">Выйти</button>
@@ -685,6 +718,13 @@ async function profile(){
  </section>
  ${supportCard()}`;
  updateXpUI();
+ (async()=>{
+  try{
+   const ahead=await db(`profiles?select=id&xp=gt.${u.xp}&limit=1000`);
+   const place=(ahead?ahead.length:0)+1;
+   const rl=$('#rankLine');if(rl)rl.textContent=`Место в рейтинге: #${place}`;
+  }catch(e){}
+ })();
  $('#out').onclick=async()=>{try{await call('/auth/v1/logout?scope=local',{method:'POST',token:await token()})}catch(e){}keep(null);ME=null;profile()};
  $('#openLists').onclick=()=>{listsView();mark('lists')};
  $('#ph').onchange=e=>{const file=e.target.files[0];if(!file)return;const im=new Image(),url=URL.createObjectURL(file);
